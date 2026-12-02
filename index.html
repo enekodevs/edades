@@ -56,22 +56,19 @@
 <style>html,body{background:#14181b}</style>
 <link rel="preload" as="image" href="./arte-menu/valle/portada.webp" />
 
-  <script type="module" crossorigin src="./assets/index-O-0-QgP6.js"></script>
+  <script type="module" crossorigin src="./assets/index-BPhSPkCk.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/bandos-DbhpAkd6.js">
   <link rel="modulepreload" crossorigin href="./assets/perf-B60vImuq.js">
-  <link rel="modulepreload" crossorigin href="./assets/sesion-n3oXlWOa.js">
-  <link rel="modulepreload" crossorigin href="./assets/escena-D05aYped.js">
+  <link rel="modulepreload" crossorigin href="./assets/sesion-DYHRXPOi.js">
+  <link rel="modulepreload" crossorigin href="./assets/escena-DAIJXMAp.js">
   <link rel="modulepreload" crossorigin href="./assets/graficos-BUZ7koU6.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BwEyTncD.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DR2HGjCH.css">
 </head>
 <body>
   <div id="game"></div>
   <div id="hud" style="display:none"></div>
   <div id="menu"></div>
-  <!-- El juego es apaisado y iOS IGNORA el `orientation` del manifest: instalado en la
-       pantalla de inicio puede arrancar en vertical y no hay API que lo gire. Lo único
-       honesto es pedirlo. Va en el HTML y no en JS para que aparezca sin esperar a que
-       Phaser cargue. -->
-  <div id="gira"><div class="gira-card"><span class="ico">⟳</span><b>Gira el móvil</b><span class="s">Edades se juega en horizontal</span></div></div>
+  <!-- EDA-214: ya no hay cartel de «Gira el móvil». En vertical la página se gira sola
+       (src/app/apaisado.js): Eneko, 2-dic, «deja el juego siempre en horizontal». -->
 </body>
 </html>
