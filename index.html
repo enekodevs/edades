@@ -48,14 +48,22 @@
 <link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)" href="./splash/iphone-16-pro-apaisado.png">
 <link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="./splash/iphone-16-promax-vertical.png">
 <link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)" href="./splash/iphone-16-promax-apaisado.png">
+
+<!-- EDA-189: el arte de la portada empieza a bajar a la vez que el código, no después
+     (sin prioridad alta: el código tiene que llegar antes para pintar el «Cargando…»).
+     La portada no se enseña hasta tenerlo (src/app/arte-portada.js). Y el fondo oscuro va
+     en línea: hasta que llega la hoja de estilos, el primer fotograma salía en BLANCO. -->
+<style>html,body{background:#14181b}</style>
+<link rel="preload" as="image" href="./arte-menu/portada-menu-color.png" />
+<link rel="preload" as="image" href="./arte-menu/ui/menu-placas-color.png" />
 
-  <script type="module" crossorigin src="./assets/index-DdIBQiRk.js"></script>
+  <script type="module" crossorigin src="./assets/index-BgqfMrI7.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/bandos-DbhpAkd6.js">
   <link rel="modulepreload" crossorigin href="./assets/perf-B60vImuq.js">
   <link rel="modulepreload" crossorigin href="./assets/sesion-DgVHIwoP.js">
-  <link rel="modulepreload" crossorigin href="./assets/escena-m7d7QWpC.js">
+  <link rel="modulepreload" crossorigin href="./assets/escena-CYUNkasT.js">
   <link rel="modulepreload" crossorigin href="./assets/graficos-BUZ7koU6.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-VkoVYNe2.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Qw2KvMz-.css">
 </head>
 <body>
   <div id="game"></div>
