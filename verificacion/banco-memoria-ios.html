@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edades · cuánta memoria aguanta este móvil</title>
+<!--
+  EDA-259 · Fase 0 del plan del estilo AoM (Projects/Edades/PLAN-ESTILO-AOM.md): medir el techo
+  de memoria gráfica del iPhone ANTES de tocar arte.
+
+  Cómo mide: sube texturas de 16 MiB a la GPU, una a una, y las deja vivas. Tras cada una
+  dibuja con ella (para que el driver la tenga de verdad en memoria, no solo «pedida»), espera
+  a que la GPU acabe y apunta en localStorage cuántas lleva. Cuando iOS ya no puede más hace
+  una de tres cosas: pierde el contexto WebGL (lo vemos y lo apuntamos), da OUT_OF_MEMORY (lo
+  vemos y lo apuntamos) o mata la pestaña y la recarga (no vemos nada, pero lo último apuntado
+  sigue en localStorage). Al volver a abrir la página se lee esa cifra.
+
+  ASTC 4×4 es 1 byte por píxel: 4096² = 16 MiB exactos. Es el formato de los KTX2 del juego en
+  el iPhone. Sin ASTC (un ordenador) se usa RGBA8 2048² = 16 MiB, y la página lo dice.
+  No descarga nada: los bytes se generan aquí. Coste en el juego: 0.
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    font: 17px/1.45 -apple-system, system-ui, sans-serif; background: #15120e; color: #f1e9dc;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 12px; color: #d8c7a6; }
+  p { max-width: 34em; margin: 8px auto; }
+  .cifra { font-size: clamp(56px, 18vw, 120px); font-weight: 700; line-height: 1; margin: 18px 0 6px; font-variant-numeric: tabular-nums; }
+  .unidad { font-size: 22px; color: #d8c7a6; }
+  .nota { font-size: 14px; color: #b3a68f; }
+  button {
+    font: inherit; font-weight: 600; margin: 10px 6px 0; padding: 14px 26px; border-radius: 12px; border: 0;
+    background: #e0a01c; color: #1a1408;
+  }
+  button.secundario { background: #3a3228; color: #f1e9dc; }
+  pre { text-align: left; font-size: 12px; color: #b3a68f; white-space: pre-wrap; max-width: 34em; }
+  canvas { width: 1px; height: 1px; position: absolute; left: 0; top: 0; opacity: 0; }
+</style>
+</head>
+<body>
+<main id="pantalla"></main>
+<canvas id="lienzo" width="1" height="1"></canvas>
+<script>
+"use strict";
+const CLAVE = "edades.bancoMemoria.v1";
+const PASO_MIB = 16;
+const TOPE_MIB = 4096; // si llega aquí sin romperse, paramos: es más que de sobra
+const PAUSA_MS = 120; // deja respirar a Safari para que localStorage llegue a disco
+const pantalla = document.getElementById("pantalla");
+
+const lee = () => { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch { return null; } };
+const apunta = (datos) => localStorage.setItem(CLAVE, JSON.stringify(datos));
+
+const MOTIVOS = {
+  recarga: "El iPhone cerró y recargó la página: ahí estaba el límite.",
+  contexto: "El iPhone le quitó la memoria gráfica a la página (contexto perdido).",
+  sinMemoria: "El iPhone dijo «no hay más memoria» (OUT_OF_MEMORY).",
+  tope: `Aguantó ${TOPE_MIB} MiB sin romperse; paramos ahí.`,
+  error: "Falló algo distinto de la memoria (mira el detalle).",
+};
+
+function html(s) { pantalla.innerHTML = s; }
+
+function inicio() {
+  const r = lee();
+  if (r && r.estado === "midiendo") {
+    // Lo último apuntado antes de que iOS recargara la pestaña.
+    r.estado = "terminado";
+    r.motivo = "recarga";
+    apunta(r);
+  }
+  if (r && r.estado === "terminado") return resultado(r);
+  html(`
+    <h1>Edades · cuánta memoria aguanta este móvil</h1>
+    <p>Esta página llena la memoria gráfica poco a poco, como haría un juego con muchos dibujos, hasta que el móvil diga basta.</p>
+    <p><b>Es normal que la página se cierre o se recargue sola</b> al final. Si pasa, vuelve a abrirla y te dirá la cifra.</p>
+    <p class="nota">Tarda 1-2 minutos. No descarga nada. Mejor con el móvil enchufado o con batería de sobra.</p>
+    <button id="empezar">Empezar</button>`);
+  document.getElementById("empezar").onclick = medir;
+}
+
+function resultado(r) {
+  const mib = r.pasos * PASO_MIB;
+  const texto = [
+    `Edades · banco de memoria (EDA-259)`,
+    `Techo: ${mib} MiB (${r.pasos} texturas de ${PASO_MIB} MiB, ${r.formato})`,
+    `Motivo: ${MOTIVOS[r.motivo] ?? r.motivo}`,
+    r.detalle ? `Detalle: ${r.detalle}` : null,
+    `GPU: ${r.gpu}`,
+    `Navegador: ${r.ua}`,
+    `Pantalla: ${r.pantalla}`,
+    `Fecha: ${r.inicio}`,
+  ].filter(Boolean).join("\n");
+  html(`
+    <h1>Lo que aguantó este móvil</h1>
+    <div class="cifra">${mib}</div>
+    <div class="unidad">MiB de texturas</div>
+    <p>${MOTIVOS[r.motivo] ?? r.motivo}</p>
+    ${r.formato !== "ASTC" ? `<p class="nota">⚠️ Este dispositivo no tiene ASTC (el formato del iPhone): la cifra vale para él, no para el iPhone.</p>` : ""}
+    <p class="nota">Pásale esta cifra a Claude (o pulsa «Copiar» y pégala en el chat).</p>
+    <div><button id="copiar">Copiar</button><button id="repetir" class="secundario">Repetir</button></div>
+    <pre>${texto.replace(/[<&]/g, (c) => (c === "<" ? "&lt;" : "&amp;"))}</pre>`);
+  document.getElementById("copiar").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(texto); e.target.textContent = "Copiado ✓"; }
+    catch { e.target.textContent = "No se pudo: haz captura"; }
+  };
+  document.getElementById("repetir").onclick = () => { localStorage.removeItem(CLAVE); medir(); };
+}
+
+function medir() {
+  const lienzo = document.getElementById("lienzo");
+  const gl = lienzo.getContext("webgl2", { antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+  const base = {
+    estado: "midiendo", pasos: 0, formato: "?", motivo: null, detalle: null,
+    ua: navigator.userAgent, pantalla: `${screen.width}×${screen.height} @${devicePixelRatio}`,
+    inicio: new Date().toISOString(), gpu: "?",
+  };
+  if (!gl) {
+    apunta({ ...base, estado: "terminado", motivo: "error", detalle: "este navegador no tiene WebGL2" });
+    return resultado(lee());
+  }
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  base.gpu = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  const astc = gl.getExtension("WEBGL_compressed_texture_astc");
+  const LADO = astc ? 4096 : 2048;
+  base.formato = astc ? "ASTC" : "RGBA8";
+  // Un único búfer de 16 MiB en la CPU, reutilizado: lo que crece es la GPU, no la página.
+  const bytes = new Uint8Array(PASO_MIB * 1024 * 1024);
+  let semilla = 12345;
+  for (let i = 0; i < bytes.length; i += 4) {
+    semilla = (semilla * 1103515245 + 12345) >>> 0;
+    bytes[i] = semilla & 255; bytes[i + 1] = (semilla >> 8) & 255; bytes[i + 2] = (semilla >> 16) & 255; bytes[i + 3] = 255;
+  }
+
+  // Un triángulo que muestrea la textura recién subida: obliga al driver a tenerla residente.
+  const sombreador = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sombreador(gl.VERTEX_SHADER, `#version 300 es
+    void main(){ vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0); gl_Position = vec4(p, 0.0, 1.0); }`));
+  gl.attachShader(prog, sombreador(gl.FRAGMENT_SHADER, `#version 300 es
+    precision mediump float; uniform sampler2D t; out vec4 c;
+    void main(){ c = texture(t, vec2(0.37, 0.61)) + texture(t, vec2(0.93, 0.08)); }`));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  gl.viewport(0, 0, 1, 1);
+  const pixel = new Uint8Array(4);
+  const texturas = [];
+  let terminado = false;
+
+  const acaba = (motivo, detalle = null) => {
+    if (terminado) return;
+    terminado = true;
+    const r = lee() ?? base;
+    r.estado = "terminado"; r.motivo = motivo; r.detalle = detalle;
+    apunta(r);
+    resultado(r);
+  };
+  lienzo.addEventListener("webglcontextlost", (e) => { e.preventDefault(); acaba("contexto"); });
+
+  apunta(base);
+  html(`
+    <h1>Midiendo…</h1>
+    <div class="cifra" id="vivo">0</div>
+    <div class="unidad">MiB de texturas</div>
+    <p class="nota">No cierres la página. Si se recarga sola, ya está: ábrela otra vez.</p>`);
+  const vivo = document.getElementById("vivo");
+
+  const paso = () => {
+    if (terminado) return;
+    if (gl.isContextLost()) return acaba("contexto");
+    const r = lee() ?? base;
+    if (r.pasos * PASO_MIB >= TOPE_MIB) return acaba("tope");
+    // Cada textura con contenido distinto: que ningún driver pueda compartir la memoria.
+    bytes[0] = r.pasos & 255; bytes[1] = (r.pasos >> 8) & 255;
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    try {
+      if (astc) gl.compressedTexImage2D(gl.TEXTURE_2D, 0, astc.COMPRESSED_RGBA_ASTC_4x4_KHR, LADO, LADO, 0, bytes);
+      else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, LADO, LADO, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); // espera a que la GPU acabe
+    } catch (e) {
+      return acaba("error", String(e?.message ?? e));
+    }
+    const err = gl.getError();
+    if (err === gl.OUT_OF_MEMORY) return acaba("sinMemoria");
+    if (gl.isContextLost()) return acaba("contexto");
+    if (err !== gl.NO_ERROR) return acaba("error", `gl.getError() = 0x${err.toString(16)}`);
+    texturas.push(t);
+    r.pasos += 1;
+    apunta(r); // lo último apuntado es lo que se lee si iOS recarga la pestaña
+    vivo.textContent = String(r.pasos * PASO_MIB);
+    setTimeout(paso, PAUSA_MS);
+  };
+  setTimeout(paso, PAUSA_MS);
+}
+
+inicio();
+</script>
+</body>
+</html>
