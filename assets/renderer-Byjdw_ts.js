@@ -1,1 +1,0 @@
-import{a as e,i as t,n,r,t as i}from"./renderer-DVIt-kdG.js";export{i as aplicaGraficosARenderer,n as creaRenderer3d,r as liberaRenderer3dPreparado,t as preparaRenderer3d,e as tomaRenderer3dPreparado};
