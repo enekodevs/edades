@@ -21,9 +21,12 @@
 <link rel="apple-touch-icon" href="./icono-180.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
 
-<!-- Pantallas de arranque de iOS. Generadas por `npm run iconos`: NO editar a mano.
+<!-- Pantallas de arranque de iOS. Las PNG las genera `npm run iconos`
+     (herramientas/genera-splash.mjs): son una FOTO de la pantalla de carga de abajo
+     (#carga-inicial) a cada tamaño, así que el paso splash → carga → menú no da saltos.
      iOS solo usa una si la media query encaja EXACTA con el aparato; si ninguna encaja,
-     enseña una pantalla en blanco mientras carga. De ahí la lista larga. -->
+     enseña una pantalla en blanco mientras carga. De ahí la lista larga. Para añadir un
+     aparato: una línea más aquí y `npm run iconos`. -->
 <link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="./splash/iphone-se-vertical.png">
 <link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)" href="./splash/iphone-se-apaisado.png">
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="./splash/iphone-8-vertical.png">
@@ -55,8 +58,37 @@
      en línea: hasta que llega la hoja de estilos, el primer fotograma salía en BLANCO. -->
 <style>html,body{background:#14181b}</style>
 <link rel="preload" as="image" href="./arte-menu/valle/portada.webp" />
+<link rel="preload" as="image" href="./splash/torre.webp" />
+
+<!-- EDA-326 · PANTALLA DE CARGA DEL ARRANQUE (Eneko, 11-dic-2026: «pon una pantalla de carga
+     en todo caso»). Va entera aquí, en línea, para estar en el PRIMER pintado: ni espera a
+     la hoja de estilos ni a ningún JS (y no importa nada: three no puede colarse por aquí).
+     Es la misma imagen que el splash de iOS —los PNG de public/splash/ son fotos de ESTO—.
+     Se va con un fundido cuando el menú está pintado (el script del final del <body>).
+     · Medidas en vmin (el alto de la pantalla apaisada) y vmax (su ancho), no en vw/vh: así
+       cuadran igual en apaisado y girada, y apaisado.js no las toca (solo reescribe vw/vh).
+     · Con el móvil en vertical se gira ella sola, igual que apaisado.js gira el <body>
+       (mismo transform). Cuando apaisado.js arranca, reescribe esta @media a «landscape»
+       —deja de encajar— y gira el <body>: el giro pasa de la pantalla al cuerpo en el mismo
+       instante, sin fotograma intermedio.
+     · `--ci-lqip` es la portada en miniatura (la escribe `npm run iconos`): con la caché vacía
+       se ve borrosa unos instantes en vez de un hueco oscuro. -->
+<style id="carga-inicial-css">
+#carga-inicial{--ci-lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAgADADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAIDAf/EACUQAAICAQMDBAMAAAAAAAAAAAECAAMRBBIxEyFRIkFhcYGhsf/EABgBAAMBAQAAAAAAAAAAAAAAAAABAgME/8QAHBEAAgMAAwEAAAAAAAAAAAAAAAECAxESMUEh/9oADAMBAAIRAxEAPwAdmiAHbEK+nAijcTM2Oe81jvopZ4ENGfaT0PiNG0d2P48y0sU1b1rQdsjqNjMJWxj2xKDfQA6fwpktTgcRtmosNYZRWoPmYtfg7LVw54+oK2LeA4PNOK8vcPML1J0WSyRRrrtcbnwFGST7Tq2I+mJRVdVbAGAMQe/nBxnn5mZNgbcrjnM450Tb1M3VscHLve4u6V4HZRk/rxMr9TXZWtYoVLQfUQx/nExrsYJatru3UGPS2BIRVrJI5MuND5Jsl2/Gj//Z);position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#1a2331;color:#efe6d2;transition:opacity .4s ease}
+@media (orientation:portrait){#carga-inicial{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}}
+#carga-inicial .ci-fondo{position:absolute;inset:0;background:var(--ci-lqip) 70% 50%/cover no-repeat;filter:saturate(.75) contrast(1.05) brightness(.9)}
+#carga-inicial .ci-fondo>img{display:block;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+#carga-inicial .ci-velo{position:absolute;inset:0;background:radial-gradient(ellipse 60vmax 75vmin at 50% 50%,rgb(12 11 10/.62),rgb(12 11 10/.3) 55%,rgb(12 11 10/0) 100%)}
+#carga-inicial .ci-contenido{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#carga-inicial .ci-torre{display:block;width:36vmin;height:36vmin;border:max(1px,.3vmin) solid rgb(216 171 92/.55);box-shadow:0 1.6vmin 5vmin rgb(0 0 0/.65)}
+#carga-inicial .ci-titulo{margin:4.2vmin 0 0;padding-left:.2em;font:500 9.5vmin/1 Georgia,"Times New Roman",serif;letter-spacing:.2em;text-shadow:0 .5vmin 1.6vmin rgb(0 0 0/.7)}
+#carga-inicial .ci-riel{margin-top:4.6vmin;width:44vmin;height:max(3px,1vmin);background:rgb(239 230 210/.2);box-shadow:0 .4vmin 1.2vmin rgb(0 0 0/.5);overflow:hidden}
+#carga-inicial .ci-riel>i{display:block;height:100%;background:#d8ab5c;transform-origin:0 50%;transform:scaleX(.06);transition:transform .35s ease}
+#carga-inicial.ci-fuera{opacity:0;pointer-events:none}
+html[data-carga] #menu .menu-arte>img{transition:none}
+</style>
 
-  <script type="module" crossorigin src="./assets/index-BKGtYwai.js"></script>
+  <script type="module" crossorigin src="./assets/index-DhBJDoB-.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/bandos-CDiKWK8h.js">
   <link rel="modulepreload" crossorigin href="./assets/perf-B60vImuq.js">
   <link rel="modulepreload" crossorigin href="./assets/sesion-GXTq3vjL.js">
@@ -65,6 +97,88 @@
   <link rel="stylesheet" crossorigin href="./assets/index-a1wFEHEI.css">
 </head>
 <body>
+  <!-- carga-inicial -->
+  <div id="carga-inicial" role="status" aria-label="Cargando Edades">
+    <div class="ci-fondo"><img src="./arte-menu/valle/portada.webp" alt="" decoding="async" onerror="this.hidden=true"></div>
+    <div class="ci-velo"></div>
+    <div class="ci-contenido">
+      <img class="ci-torre" src="./splash/torre.webp" alt="" onerror="this.style.visibility='hidden'">
+      <p class="ci-titulo">EDADES</p>
+      <div class="ci-riel"><i></i></div>
+    </div>
+  </div>
+  <!-- /carga-inicial -->
+  <script>
+  // EDA-326 · El progreso y la salida de #carga-inicial. Script clásico y sin imports, a
+  // propósito: corre antes que el módulo del juego y no arrastra nada al arranque.
+  //
+  // La barra es REAL, por hitos: cada pieza que el índice pide (el JS del juego y sus
+  // modulepreload) más el óleo de la portada cuenta al TERMINAR de bajar (Resource Timing),
+  // y el último tramo es el menú pintado. No hay relleno de adorno: si se para, es que
+  // falta una pieza. Empieza en el 6 %, igual que la foto del splash de iOS.
+  //
+  // Se va cuando el menú ya está entero: la portada sin `esperando-arte` (revelada con su
+  // óleo, o con el respaldo si el arte falló), o cualquier otra pantalla de #menu, o la
+  // carga de partida (#cargando, al reiniciar o al entrar directo a una sala). Mientras
+  // tanto `html[data-carga]` le quita al óleo del menú su fundido de entrada: así, al
+  // revelarse, ya está opaco DEBAJO y esta pantalla se funde sobre él sin oscurecer nada.
+  // Seguro: a los 30 s se va igual (la portada se rinde a los 20 s, EDA-189).
+  (function () {
+    var raiz = document.getElementById("carga-inicial");
+    if (!raiz) return;
+    var html = document.documentElement;
+    html.setAttribute("data-carga", "");
+    var barra = raiz.querySelector(".ci-riel > i");
+    var INICIO = 0.06;
+    var valor = INICIO;
+    var pon = function (v) {
+      if (v <= valor) return;
+      valor = Math.min(1, v);
+      barra.style.transform = "scaleX(" + valor + ")";
+    };
+    var abs = function (r) { return new URL(r, document.baseURI).href; };
+    var piezas = {};
+    var total = 0;
+    var nodos = document.querySelectorAll("script[type=module][src], link[rel=modulepreload][href]");
+    for (var k = 0; k < nodos.length; k++) piezas[abs(nodos[k].getAttribute("src") || nodos[k].getAttribute("href"))] = false;
+    piezas[abs("arte-menu/valle/portada.webp")] = false;
+    for (var p in piezas) total++;
+    var hechas = 0;
+    var mira = function (lista) {
+      for (var i = 0; i < lista.length; i++) {
+        var n = lista[i].name;
+        if (piezas[n] === false) { piezas[n] = true; hechas++; }
+      }
+      // El último 10 % es el menú pintado: nunca se llega al 100 % solo con descargas.
+      pon(INICIO + (0.9 - INICIO) * hechas / total);
+    };
+    try {
+      var obs = new PerformanceObserver(function (l) { mira(l.getEntries()); });
+      obs.observe({ type: "resource", buffered: true });
+    } catch (e) { /* sin Resource Timing: la barra se queda en el inicio y el final llega igual */ }
+
+    var fuera = false;
+    var sal = function () {
+      if (fuera) return;
+      fuera = true;
+      vigia.disconnect();
+      clearTimeout(plazo);
+      try { obs && obs.disconnect(); } catch (e) {}
+      pon(1);
+      raiz.classList.add("ci-fuera");
+      setTimeout(function () { raiz.remove(); html.removeAttribute("data-carga"); }, 450);
+    };
+    var listo = function () {
+      if (document.getElementById("cargando")) return true;
+      var portada = document.querySelector("#menu .menu-portada");
+      if (portada) return !portada.classList.contains("esperando-arte");
+      return !!document.querySelector("#menu > *");
+    };
+    var vigia = new MutationObserver(function () { if (listo()) sal(); });
+    vigia.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    var plazo = setTimeout(sal, 30000);
+  })();
+  </script>
   <div id="game"></div>
   <div id="hud" style="display:none"></div>
   <div id="menu"></div>
