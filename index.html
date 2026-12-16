@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-piel="d" data-maqueta="d">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
@@ -92,14 +92,21 @@
 #carga-inicial.ci-fuera{opacity:0;pointer-events:none}
 html[data-carga] #menu .menu-arte>img{transition:none}
 </style>
-
-  <script type="module" crossorigin src="./assets/index-kQF-CdL3.js"></script>
+
+  <script>
+  // EDA-380 · Piel del menú: la D (kit de UI con la distribución de CoD) es la de siempre desde el
+  // 16-dic (Eneko). ?piel=a, b o c enseña otra y la recuerda; ?piel=d vuelve a la D. Antes del CSS.
+  (function () { try { var m = /[?&]piel=([abcd])\b/.exec(location.search), s = localStorage, p = m ? m[1] : (s.getItem("edades-piel") || "d"), h = document.documentElement;
+    if (m) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
+    if (p !== "d") { delete h.dataset.maqueta; if (p === "a") delete h.dataset.piel; else h.dataset.piel = p; } } catch (e) {} })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-Bu544kUm.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/bandos-CVT_1gZL.js">
   <link rel="modulepreload" crossorigin href="./assets/perf-B60vImuq.js">
   <link rel="modulepreload" crossorigin href="./assets/sesion-L1omdRpC.js">
-  <link rel="modulepreload" crossorigin href="./assets/graficos-Dp_p3C7L.js">
-  <link rel="modulepreload" crossorigin href="./assets/escena-B8Tj0BEG.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-C-WXCog-.css">
+  <link rel="modulepreload" crossorigin href="./assets/graficos-CmSMegQg.js">
+  <link rel="modulepreload" crossorigin href="./assets/escena-C1Tx4j2O.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Ue6QYhH0.css">
 </head>
 <body>
   <!-- carga-inicial -->
