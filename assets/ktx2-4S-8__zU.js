@@ -1,1 +1,0 @@
-import{n as e,r as t,t as n}from"./ktx2-e3Aqb4pw.js";export{n as prestamosKtx2,e as sueltaKtx2,t as tomaKtx2};
