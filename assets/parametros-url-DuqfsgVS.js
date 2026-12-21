@@ -1,1 +1,0 @@
-var e=null,t=new URLSearchParams(``);function n(){let n=``;try{n=globalThis.location?.search??``}catch{}return n!==e&&(e=n,t=new URLSearchParams(n)),t}function r(e){return n().get(e)}export{r as t};
