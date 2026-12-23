@@ -1,0 +1,1 @@
+import{n as e,t}from"./obra3d-CRoOteNV.js";export{t as Obra3D,e as urlsDeObra};
