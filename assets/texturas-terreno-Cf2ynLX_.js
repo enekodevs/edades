@@ -1,0 +1,1 @@
+import{l as e,n as t,o as n,r,t as i}from"./texturas-terreno-DteTzR3v.js";export{n as capasSuelo,i as capasTerrenoPbr,t as estadoTexturasTerreno,r as precargaTexturasTerreno,e as urlsDelSuelo};
