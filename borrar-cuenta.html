@@ -7,7 +7,7 @@
 <title>Borrar tu cuenta · Edades</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <!-- EDA-561 · La página que pide Google Play para borrar la cuenta sin tener la app. Como privacidad.html:
-     suelta y sin nada de fuera. Si cambia lo que se guarda (cuentas-nube/), cambian las dos. -->
+     suelta. De fuera solo carga el botón de Google, y solo si se pulsa «Entrar con Google para borrarla» (EDA-563). Si cambia lo que se guarda (cuentas-nube/), cambian las dos. -->
 <style>
 html{background:#14181b;color:#efe6d2;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 body{margin:0}
@@ -20,7 +20,14 @@ h2{font:600 1.2rem/1.3 Georgia,serif;color:#f2e2c0;margin-top:2rem}
 section a{color:#e8bd7a}
 table{border-collapse:collapse;width:100%}
 th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-align:top}
-[hidden]{display:none}
+[hidden]{display:none!important}
+.hazlo{padding:1rem;border:1px solid #a7804a;background:#1c2126}
+.hazlo button{min-height:48px;margin:.25rem .5rem .25rem 0;padding:0 1.1rem;border:1px solid #a7804a;background:#4a2d15;color:#f2e2c0;font:600 1rem/1.2 system-ui,sans-serif;cursor:pointer}
+.hazlo button.peligro{background:#7a2417;border-color:#d08a72}
+.hazlo .gis{min-height:0;color-scheme:light}
+.hazlo .dice{margin:.5rem 0}
+.hazlo .dice:empty{display:none}
+:focus-visible{outline:3px solid #fff3d6;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -31,21 +38,27 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <h1>Borrar tu cuenta de Edades</h1>
 <p>Edades es un juego de EnekoDevs. Si entraste con Google, puedes borrar tu cuenta cuando quieras, y no hace falta tener la app.</p>
 
-<h2>Bórrala tú, ahora</h2>
+<h2>Desde esta página</h2>
+<p>Entra con la misma cuenta de Google y confírmalo. No hace falta tener el juego.</p>
+<div class="hazlo"><button type="button" class="empieza">Entrar con Google para borrarla</button><div class="gis"></div><p class="dice" role="status"></p><div class="pregunta" hidden><button type="button" class="si peligro"></button><button type="button" class="no"></button></div></div>
+
+<h2>O desde el juego</h2>
 <ol>
 <li>Abre <a href="./">Edades en la web</a> o la app de Android.</li>
-<li>En la portada, toca tu nombre, arriba, para abrir el Perfil.</li>
-<li>En «Cuenta en la nube», entra con la misma cuenta de Google.</li>
-<li>Pulsa «Borrar cuenta» y confirma. Se borra al momento.</li>
+<li>Entra con la misma cuenta de Google, si no has entrado ya.</li>
+<li>Ve a «Ajustes → Cuenta → Borrar cuenta» y confírmalo.</li>
 </ol>
+
+<h2>Cuándo se borra</h2>
+<p>La cuenta se cierra en el momento y se borra del todo 7 días después, sola. Si te arrepientes antes, entra con Google y elige «Recuperarla».</p>
 
 <h2>O pídenoslo</h2>
 <p>Si no puedes entrar, escribe a <a href="mailto:eneko.devs@gmail.com">eneko.devs@gmail.com</a> con el asunto «Borrar cuenta de Edades» y tu alias. Puede que te pidamos algo más para comprobar que la cuenta es tuya.</p>
 
 <h2>Qué se borra</h2>
 <ul>
-<li>El número que identifica tu cuenta de Google, tu alias y la fecha de alta.</li>
-<li>Tu perfil guardado en la nube: nivel, gemas, retos, logros y victorias.</li>
+<li>El número que identifica tu cuenta de Google, tu alias, tu número de jugador y la fecha de alta.</li>
+<li>Tu progreso y tus ajustes guardados en la nube.</li>
 <li>El resumen de todas tus partidas.</li>
 </ul>
 
@@ -62,21 +75,27 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <h1>Delete your Edades account</h1>
 <p>Edades is a game by EnekoDevs. If you signed in with Google, you can delete your account at any time, and you do not need the app.</p>
 
-<h2>Delete it yourself, now</h2>
+<h2>From this page</h2>
+<p>Sign in with the same Google account and confirm. You do not need the game.</p>
+<div class="hazlo"><button type="button" class="empieza">Sign in with Google to delete it</button><div class="gis"></div><p class="dice" role="status"></p><div class="pregunta" hidden><button type="button" class="si peligro"></button><button type="button" class="no"></button></div></div>
+
+<h2>Or from the game</h2>
 <ol>
 <li>Open <a href="./">Edades on the web</a> or the Android app.</li>
-<li>On the home screen, tap your name, at the top, to open your Profile.</li>
-<li>Under “Cloud account”, sign in with the same Google account.</li>
-<li>Press “Delete account” and confirm. It is deleted at once.</li>
+<li>Sign in with the same Google account, if you have not already.</li>
+<li>Go to “Settings → Account → Delete account” and confirm.</li>
 </ol>
+
+<h2>When it is deleted</h2>
+<p>The account is closed at once and deleted for good 7 days later, on its own. If you change your mind before then, sign in with Google and choose “Get it back”.</p>
 
 <h2>Or ask us</h2>
 <p>If you cannot sign in, write to <a href="mailto:eneko.devs@gmail.com">eneko.devs@gmail.com</a> with the subject “Delete Edades account” and your alias. We may ask you for something else to check that the account is yours.</p>
 
 <h2>What is deleted</h2>
 <ul>
-<li>The number that identifies your Google account, your alias and the sign-up date.</li>
-<li>Your profile saved in the cloud: level, gems, challenges, achievements and wins.</li>
+<li>The number that identifies your Google account, your alias, your player number and the sign-up date.</li>
+<li>Your progress and settings saved in the cloud.</li>
 <li>The summary of all your games.</li>
 </ul>
 
@@ -101,6 +120,51 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
   if (en) { document.title = "Delete your account · Edades"; document.querySelector("[data-volver]").textContent = "Back to the game"; }
   // El «atrás» de Android (MainActivity.java) vuelve al juego en vez de cerrar la app.
   window.edadesAtras = function () { location.href = "./"; return "hecho"; };
+
+  // Borrarla aquí mismo. La dirección y el cliente son los de `src/app/cuenta-nube.js` (lo mira la prueba).
+  var NUBE = "https://edades-cuentas.chatbot-eneko.workers.dev", CLIENTE = "386067053489-hihbsjg9l6ki3bqe73jiaet47bk2r69t.apps.googleusercontent.com";
+  var TXT = en
+    ? { espera: "One moment…", red: "No connection. Try again later.", otro: "That did not work. Try again later.", nadie: "There is no Edades account with that Google account: there is nothing to delete.", ya: "That account is already being deleted. It will be gone on {dia}.", seguro: "Delete {alias}'s account? You have 7 days to change your mind.", si: "Delete the account", no: "No, keep it", hecho: "Done. The account is closed and will be deleted for good on {dia}.", nada: "Nothing has been deleted." }
+    : { espera: "Un momento…", red: "No hay conexión. Inténtalo más tarde.", otro: "No se ha podido. Inténtalo más tarde.", nadie: "No hay ninguna cuenta de Edades con esa cuenta de Google: no hay nada que borrar.", ya: "Esa cuenta ya se está borrando. Desaparecerá el {dia}.", seguro: "¿Borrar la cuenta de {alias}? Tienes 7 días para arrepentirte.", si: "Borrar la cuenta", no: "No, dejarla", hecho: "Hecho. La cuenta está cerrada y se borrará del todo el {dia}.", nada: "No se ha borrado nada." };
+  var caja = document.querySelector("#" + id + " .hazlo"), q = function (c) { return caja.querySelector(c); }, sesion = "";
+  var dice = function (clave, datos) { q(".dice").textContent = TXT[clave].replace(/\{(\w+)\}/g, function (_, k) { return datos[k]; }); };
+  var dia = function (iso) { return new Date(iso).toLocaleDateString(id, { dateStyle: "long" }); };
+  var pide = function (ruta, cuerpo) {
+    return fetch(NUBE + ruta, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, sesion ? { authorization: "Bearer " + sesion } : {}), body: JSON.stringify(cuerpo) }).then(function (r) { return r.json(); });
+  };
+  var alToken = function (resp) {
+    q(".gis").hidden = true;
+    dice("espera");
+    pide("/v1/entrar", { idToken: resp.credential }).then(function (r) {
+      if (r.nueva) return dice("nadie");
+      if (r.porBorrar) return dice("ya", { dia: dia(r.porBorrar) });
+      if (!r.sesion) return dice("otro");
+      sesion = r.sesion;
+      dice("seguro", { alias: r.cuenta.alias });
+      q(".pregunta").hidden = false;
+    }).catch(function () { dice("red"); });
+  };
+  q(".si").textContent = TXT.si;
+  q(".no").textContent = TXT.no;
+  q(".si").onclick = function () {
+    q(".pregunta").hidden = true;
+    dice("espera");
+    pide("/v1/cuenta/borrar", {}).then(function (r) { if (r.porBorrar) dice("hecho", { dia: dia(r.porBorrar) }); else dice("otro"); }).catch(function () { q(".pregunta").hidden = false; dice("red"); });
+  };
+  q(".no").onclick = function () { q(".pregunta").hidden = true; dice("nada"); pide("/v1/salir", {}).catch(function () {}); };
+  q(".empieza").onclick = function () {
+    q(".empieza").hidden = true;
+    dice("espera");
+    var s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client";
+    s.onerror = function () { q(".empieza").hidden = false; dice("red"); };
+    s.onload = function () {
+      q(".dice").textContent = "";
+      google.accounts.id.initialize({ client_id: CLIENTE, callback: alToken, ux_mode: "popup", use_fedcm_for_button: true });
+      google.accounts.id.renderButton(q(".gis"), { theme: "outline", size: "large", shape: "pill", text: "signin_with", locale: id });
+    };
+    document.head.appendChild(s);
+  };
 })();
 </script>
 </body>
