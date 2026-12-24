@@ -79,21 +79,7 @@
        instante, sin fotograma intermedio.
      · El rótulo va en Georgia y no en Cinzel: la letra del menú aún no ha llegado en el
        primer pintado, y aquí no se espera a nada. -->
-<style id="carga-inicial-css">
-#carga-inicial{position:fixed;inset:0;z-index:100;overflow:hidden;background:linear-gradient(180deg,#070a16 0,#141428 38%,#2b1c1a 72%,#3a2216 100%);color:#f0e6d4;transition:opacity .4s ease}
-@media (orientation:portrait){#carga-inicial{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}}
-#carga-inicial .ci-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-#carga-inicial .ci-velo{position:absolute;inset:0;background:radial-gradient(ellipse 62% 58% at 50% 34%,rgb(12 8 6/.72),rgb(12 8 6/.35) 60%,rgb(12 8 6/.12)),linear-gradient(180deg,rgb(12 8 6/.25),rgb(12 8 6/0) 40%,rgb(12 8 6/.35))}
-#carga-inicial .ci-contenido{position:absolute;left:0;right:0;top:17vmin;display:flex;flex-direction:column;align-items:center}
-#carga-inicial .ci-logo{margin:0;padding-left:.3em;font:600 15vmin/1 Georgia,"Times New Roman",serif;letter-spacing:.3em;color:#e8bd7a;background:linear-gradient(180deg,#f6dca6,#d29a4f 70%,#a8682a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .6vmin 1.4vmin rgb(0 0 0/.7))}
-#carga-inicial .ci-orla{display:flex;align-items:center;gap:2vmin;width:46vmin;margin-top:3vmin;color:#c98f4c;font-size:2.4vmin}
-#carga-inicial .ci-orla i{flex:1;height:max(1px,.25vmin);background:linear-gradient(90deg,rgb(201 143 76/0),#c98f4c)}
-#carga-inicial .ci-orla i:last-child{background:linear-gradient(90deg,#c98f4c,rgb(201 143 76/0))}
-#carga-inicial .ci-riel{margin-top:4.4vmin;width:44vmin;height:max(3px,1.1vmin);border-radius:1vmin;background:rgb(239 230 210/.16);box-shadow:0 .4vmin 1.2vmin rgb(0 0 0/.5);overflow:hidden}
-#carga-inicial .ci-riel>i{display:block;height:100%;background:linear-gradient(180deg,#f0c985,#c98f4c);transform-origin:0 50%;transform:scaleX(.06);transition:transform .35s ease}
-#carga-inicial.ci-fuera{opacity:0;pointer-events:none}
-html[data-carga] #menu .menu-arte>img{transition:none}
-</style>
+<style id="carga-inicial-css">#carga-inicial{z-index:100;color:#f0e6d4;background:linear-gradient(#070a16 0,#141428 38%,#2b1c1a 72%,#3a2216 100%);transition:opacity .4s;position:fixed;inset:0;overflow:hidden}@media (orientation:portrait){#carga-inicial{transform-origin:0 0;width:100vh;height:100vw;inset:0 auto auto 0;transform:rotate(90deg)translateY(-100%)}}#carga-inicial .ci-foto{object-fit:cover;object-position:50% 50%;width:100%;height:100%;position:absolute;inset:0}#carga-inicial .ci-velo{background:radial-gradient(62% 58% at 50% 34%,#0c0806b8,#0c080659 60%,#0c08061f),linear-gradient(#0c080640,#0c080600 40%,#0c080659);position:absolute;inset:0}#carga-inicial .ci-contenido{flex-direction:column;align-items:center;display:flex;position:absolute;top:17vmin;left:0;right:0}#carga-inicial .ci-logo{letter-spacing:.3em;color:#e8bd7a;background:linear-gradient(#f6dca6,#d29a4f 70%,#a8682a);-webkit-text-fill-color:transparent;filter:drop-shadow(0 .6vmin 1.4vmin #000000b3);-webkit-background-clip:text;background-clip:text;margin:0;padding-left:.3em;font:600 15vmin/1 Georgia,Times New Roman,serif}#carga-inicial .ci-orla{color:#c98f4c;align-items:center;gap:2vmin;width:46vmin;margin-top:3vmin;font-size:2.4vmin;display:flex}#carga-inicial .ci-orla i{background:linear-gradient(90deg,#c98f4c00,#c98f4c);flex:1;height:max(1px,.25vmin)}#carga-inicial .ci-orla i:last-child{background:linear-gradient(90deg,#c98f4c,#c98f4c00)}#carga-inicial .ci-riel{background:#efe6d229;border-radius:1vmin;width:44vmin;height:max(3px,1.1vmin);margin-top:4.4vmin;overflow:hidden;box-shadow:0 .4vmin 1.2vmin #00000080}#carga-inicial .ci-riel>i{transform-origin:0;background:linear-gradient(#f0c985,#c98f4c);height:100%;transition:transform .35s;display:block;transform:scaleX(.06)}#carga-inicial.ci-fuera{opacity:0;pointer-events:none}html[data-carga] #menu .menu-arte>img{transition:none}</style>
 
   <script>
   // EDA-380 · Piel del menú: la D (kit de UI con la distribución de CoD) es la de siempre desde el
@@ -102,19 +88,19 @@ html[data-carga] #menu .menu-arte>img{transition:none}
     if (m) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
     if (p !== "d") { delete h.dataset.maqueta; if (p === "a") delete h.dataset.piel; else h.dataset.piel = p; } } catch (e) {} })();
   </script>
-  <script type="module" crossorigin src="./assets/index-efgwOAiR.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-hePW80VL.js">
-  <link rel="modulepreload" crossorigin href="./assets/idioma-LYUgHYHr.js">
-  <link rel="modulepreload" crossorigin href="./assets/equilibrio-wVsuSyE_.js">
-  <link rel="modulepreload" crossorigin href="./assets/config-SvV0obDA.js">
-  <link rel="modulepreload" crossorigin href="./assets/perf-B60vImuq.js">
-  <link rel="modulepreload" crossorigin href="./assets/sesion-CEftnsGF.js">
+  <script type="module" crossorigin src="./assets/index-DaiNUSlV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+  <link rel="modulepreload" crossorigin href="./assets/equilibrio-W_RpD6fv.js">
+  <link rel="modulepreload" crossorigin href="./assets/idioma-DYyNTMGH.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-Dmq_VTcV.js">
+  <link rel="modulepreload" crossorigin href="./assets/perf-Df7YUzUj.js">
+  <link rel="modulepreload" crossorigin href="./assets/sesion-CQrzEMhu.js">
   <link rel="modulepreload" crossorigin href="./assets/parametros-url-T_66nsgU.js">
-  <link rel="modulepreload" crossorigin href="./assets/graficos--p9JJVCk.js">
-  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-CoDf-5eU.js">
-  <link rel="modulepreload" crossorigin href="./assets/escenario-CS7j4BJY.js">
-  <link rel="modulepreload" crossorigin href="./assets/familias-visuales-OH35pkbV.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-D8Soki86.css">
+  <link rel="modulepreload" crossorigin href="./assets/graficos-CmMozS02.js">
+  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-B-CMYy8O.js">
+  <link rel="modulepreload" crossorigin href="./assets/escenario-BywGk-kG.js">
+  <link rel="modulepreload" crossorigin href="./assets/familias-visuales-CyMk1Eow.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BKs_TWJx.css">
 </head>
 <body>
   <!-- carga-inicial -->
