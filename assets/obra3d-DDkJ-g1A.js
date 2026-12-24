@@ -1,0 +1,1 @@
+import{n as e,t}from"./obra3d-D4vs-E6Q.js";export{t as Obra3D,e as urlsDeObra};

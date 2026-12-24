@@ -1,1 +1,0 @@
-export{t as prestamosKtx2,n as sueltaKtx2,r as tomaKtx2}from"./ktx2-iY_FXe_b.js";
