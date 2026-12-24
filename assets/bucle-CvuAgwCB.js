@@ -1,0 +1,1 @@
+var e=1/60;function t(t=e,n=5){let r=0,i=0;return{paso:t,get pendiente(){return r},get descartados(){return i},avanza(e,a){if(!(e>0))return 0;r+=e;let o=0;for(;r>=t;){if(o>=n){i+=Math.floor(r/t),r=0;break}a(t),r-=t,o++}return o},devuelve(e){e>0&&(r+=e*t)},reinicia(){r=0}}}export{t as n,e as t};

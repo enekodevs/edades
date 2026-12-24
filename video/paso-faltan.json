@@ -1,0 +1,29 @@
+{
+ "dura": 24.6,
+ "frases": [
+  {
+   "texto": "campana.esc.or.faltan.1",
+   "quien": "campana.quien.otsoa",
+   "de": 4.55,
+   "a": 7.84
+  },
+  {
+   "texto": "campana.esc.or.faltan.2",
+   "quien": "campana.quien.oneka",
+   "de": 8.35,
+   "a": 10.63
+  },
+  {
+   "texto": "campana.esc.or.faltan.3",
+   "quien": "campana.quien.otsoa",
+   "de": 12.05,
+   "a": 13.43
+  },
+  {
+   "texto": "campana.esc.or.faltan.4",
+   "quien": "campana.quien.oneka",
+   "de": 14.2,
+   "a": 19.17
+  }
+ ]
+}

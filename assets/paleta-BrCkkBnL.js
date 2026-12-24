@@ -1,0 +1,1 @@
+var e={p:`#93bfa6`,pDark:`#5b7667`,pLight:`#bed9ca`,e:`#d05a4e`,eDark:`#8a352c`,eLight:`#f0958b`,c:`#3f72b5`,cDark:`#274770`,cLight:`#8caad3`,d:`#b58132`,dDark:`#70501f`,dLight:`#d3b384`,n:`#8b8680`,nDark:`#55524e`,nLight:`#bdb8b1`,ink:`#e8e6e1`,bad:`#d05a4e`,ok:`#6fbf73`},t=Object.freeze({p:e.p,e:e.e}),n=Object.freeze([`#6fbf73`]);export{t as n,n as r,e as t};

@@ -1,0 +1,85 @@
+{
+ "dura": 59.8,
+ "rotulo": {
+  "de": 0.35,
+  "a": 3.0,
+  "texto": {
+   "es": "Ibañeta, agosto de 778",
+   "en": "Ibañeta, August 778"
+  }
+ },
+ "frases": [
+  {
+   "texto": "campana.esc.or.noticia.1",
+   "quien": "campana.quien.otsoa",
+   "de": 1.3,
+   "a": 8.32
+  },
+  {
+   "texto": "campana.esc.or.noticia.3",
+   "quien": "campana.quien.otsoa",
+   "de": 8.6,
+   "a": 13.46
+  },
+  {
+   "texto": "campana.esc.or.noticia.4",
+   "quien": "campana.quien.otsoa",
+   "de": 13.5,
+   "a": 16.21
+  },
+  {
+   "texto": "campana.esc.or.noticia.5",
+   "quien": "campana.quien.oneka",
+   "de": 16.6,
+   "a": 19.33
+  },
+  {
+   "texto": "campana.esc.or.noticia.6",
+   "quien": "campana.quien.otsoa",
+   "de": 19.6,
+   "a": 24.39
+  },
+  {
+   "texto": "campana.esc.or.noticia.7",
+   "quien": "campana.quien.otsoa",
+   "de": 24.6,
+   "a": 30.63
+  },
+  {
+   "texto": "campana.esc.or.noticia.8",
+   "quien": "campana.quien.oneka",
+   "de": 31.1,
+   "a": 32.66
+  },
+  {
+   "texto": "campana.esc.or.noticia.9",
+   "quien": "campana.quien.otsoa",
+   "de": 32.7,
+   "a": 39.59
+  },
+  {
+   "texto": "campana.esc.or.noticia.14",
+   "quien": "campana.quien.oneka",
+   "de": 39.9,
+   "a": 41.16
+  },
+  {
+   "texto": "campana.esc.or.noticia.15",
+   "quien": "campana.quien.otsoa",
+   "de": 41.2,
+   "a": 47.38
+  },
+  {
+   "texto": "campana.esc.or.noticia.16",
+   "quien": "campana.quien.oneka",
+   "de": 47.9,
+   "a": 51.55
+  },
+  {
+   "texto": "campana.esc.or.noticia.17",
+   "quien": "campana.quien.oneka",
+   "de": 52.2,
+   "a": 58.85
+  }
+ ]
+}
