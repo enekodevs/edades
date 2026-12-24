@@ -1,0 +1,1 @@
+export{t as prestamosKtx2,n as sueltaKtx2,r as tomaKtx2}from"./ktx2-6FqaaP2-.js";

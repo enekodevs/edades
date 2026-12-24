@@ -1,1 +1,0 @@
-import{n as e,t}from"./obra3d-BX_oLKCm.js";export{t as Obra3D,e as urlsDeObra};
