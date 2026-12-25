@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Cómo borrar tu cuenta de Edades · How to delete your Edades account">
+<meta name="description" content="Cómo borrar tu cuenta de Edades · How to delete your AGES account">
 <title>Borrar tu cuenta · Edades</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <!-- EDA-561 · La página que pide Google Play para borrar la cuenta sin tener la app. Como privacidad.html:
@@ -72,8 +72,8 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 </section>
 
 <section id="en" lang="en" hidden>
-<h1>Delete your Edades account</h1>
-<p>Edades is a game by EnekoDevs. If you signed in with Google, you can delete your account at any time, and you do not need the app.</p>
+<h1>Delete your AGES account</h1>
+<p>AGES is a game by EnekoDevs. If you signed in with Google, you can delete your account at any time, and you do not need the app.</p>
 
 <h2>From this page</h2>
 <p>Sign in with the same Google account and confirm. You do not need the game.</p>
@@ -81,7 +81,7 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 
 <h2>Or from the game</h2>
 <ol>
-<li>Open <a href="./">Edades on the web</a> or the Android app.</li>
+<li>Open <a href="./">AGES on the web</a> or the Android app.</li>
 <li>Sign in with the same Google account, if you have not already.</li>
 <li>Go to “Settings → Account → Delete account” and confirm.</li>
 </ol>
@@ -90,7 +90,7 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <p>The account is closed at once and deleted for good 7 days later, on its own. If you change your mind before then, sign in with Google and choose “Get it back”.</p>
 
 <h2>Or ask us</h2>
-<p>If you cannot sign in, write to <a href="mailto:eneko.devs@gmail.com">eneko.devs@gmail.com</a> with the subject “Delete Edades account” and your alias. We may ask you for something else to check that the account is yours.</p>
+<p>If you cannot sign in, write to <a href="mailto:eneko.devs@gmail.com">eneko.devs@gmail.com</a> with the subject “Delete AGES account” and your alias. We may ask you for something else to check that the account is yours.</p>
 
 <h2>What is deleted</h2>
 <ul>
@@ -105,7 +105,7 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <li>Cloudflare's automatic backups, which last 30 days at most and then disappear by themselves.</li>
 <li>If someone flagged one of your online games, its record, with the name you used, lasts 30 days.</li>
 </ul>
-<p>To make Google forget that you signed in to Edades, remove it in the connections of your Google account. More details in the <a href="privacidad.html?idioma=en">privacy policy</a>.</p>
+<p>To make Google forget that you signed in, remove “Edades” (the name of the game in Spanish) in the connections of your Google account. More details in the <a href="privacidad.html?idioma=en">privacy policy</a>.</p>
 </section>
 </main>
 <script>
@@ -117,14 +117,14 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
   document.getElementById("es").hidden = en;
   document.getElementById("en").hidden = !en;
   document.getElementById("ver-" + id).setAttribute("aria-current", "true");
-  if (en) { document.title = "Delete your account · Edades"; document.querySelector("[data-volver]").textContent = "Back to the game"; }
+  if (en) { document.title = "Delete your account · AGES"; document.querySelector("[data-volver]").textContent = "Back to the game"; }
   // El «atrás» de Android (MainActivity.java) vuelve al juego en vez de cerrar la app.
   window.edadesAtras = function () { location.href = "./"; return "hecho"; };
 
   // Borrarla aquí mismo. La dirección y el cliente son los de `src/app/cuenta-nube.js` (lo mira la prueba).
   var NUBE = "https://edades-cuentas.chatbot-eneko.workers.dev", CLIENTE = "386067053489-hihbsjg9l6ki3bqe73jiaet47bk2r69t.apps.googleusercontent.com";
   var TXT = en
-    ? { espera: "One moment…", red: "No connection. Try again later.", otro: "That did not work. Try again later.", nadie: "There is no Edades account with that Google account: there is nothing to delete.", ya: "That account is already being deleted. It will be gone on {dia}.", seguro: "Delete {alias}'s account? You have 7 days to change your mind.", si: "Delete the account", no: "No, keep it", hecho: "Done. The account is closed and will be deleted for good on {dia}.", nada: "Nothing has been deleted." }
+    ? { espera: "One moment…", red: "No connection. Try again later.", otro: "That did not work. Try again later.", nadie: "There is no AGES account with that Google account: there is nothing to delete.", ya: "That account is already being deleted. It will be gone on {dia}.", seguro: "Delete {alias}'s account? You have 7 days to change your mind.", si: "Delete the account", no: "No, keep it", hecho: "Done. The account is closed and will be deleted for good on {dia}.", nada: "Nothing has been deleted." }
     : { espera: "Un momento…", red: "No hay conexión. Inténtalo más tarde.", otro: "No se ha podido. Inténtalo más tarde.", nadie: "No hay ninguna cuenta de Edades con esa cuenta de Google: no hay nada que borrar.", ya: "Esa cuenta ya se está borrando. Desaparecerá el {dia}.", seguro: "¿Borrar la cuenta de {alias}? Tienes 7 días para arrepentirte.", si: "Borrar la cuenta", no: "No, dejarla", hecho: "Hecho. La cuenta está cerrada y se borrará del todo el {dia}.", nada: "No se ha borrado nada." };
   var caja = document.querySelector("#" + id + " .hazlo"), q = function (c) { return caja.querySelector(c); }, sesion = "";
   var dice = function (clave, datos) { q(".dice").textContent = TXT[clave].replace(/\{(\w+)\}/g, function (_, k) { return datos[k]; }); };

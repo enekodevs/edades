@@ -2,7 +2,7 @@
 <html lang="es" data-piel="d" data-maqueta="d">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-KJ1ENlugGtfCrDrHLpF9CSpaM7EGuS6wMvG+U9RkP3A=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-/qfiJTy+6nz6NEaU7xheztUYdpCgvdhspEsy0OBjBGo='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-KJ1ENlugGtfCrDrHLpF9CSpaM7EGuS6wMvG+U9RkP3A=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-I/xsp2XXyanNmVWsr4D6bk2Vopadpes1fbQ7FuFi3RM='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
 <script>if(location.protocol==="https:"){var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";m.content="connect-src 'self' blob: data: wss://edades-salas.chatbot-eneko.workers.dev https://edades-salas.chatbot-eneko.workers.dev https://edades-cuentas.chatbot-eneko.workers.dev https://accounts.google.com/gsi/ https://enekodevs.github.io/edades/version.json";document.head.appendChild(m)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Estrategia por épocas. De la Prehistoria a la era Moderna, en la palma de la mano." />
@@ -84,23 +84,23 @@
     if (m) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
     if (p !== "d") { delete h.dataset.maqueta; if (p === "a") delete h.dataset.piel; else h.dataset.piel = p; } } catch (e) {} })();
   </script>
-  <script type="module" crossorigin src="./assets/index-q7Fct3w2.js"></script>
+  <script type="module" crossorigin src="./assets/index-EAlAqp7U.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
   <link rel="modulepreload" crossorigin href="./assets/equilibrio-fsDXC3CP.js">
   <link rel="modulepreload" crossorigin href="./assets/escenas-BlViYnwY.js">
-  <link rel="modulepreload" crossorigin href="./assets/idioma-ypn6U7Kt.js">
-  <link rel="modulepreload" crossorigin href="./assets/config-Cb-hkp50.js">
+  <link rel="modulepreload" crossorigin href="./assets/idioma-AwrgUxYp.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-DIhJl1Aw.js">
   <link rel="modulepreload" crossorigin href="./assets/perf-Df7YUzUj.js">
   <link rel="modulepreload" crossorigin href="./assets/bucle-CvuAgwCB.js">
-  <link rel="modulepreload" crossorigin href="./assets/sesion-U4EzTZJL.js">
+  <link rel="modulepreload" crossorigin href="./assets/sesion-D3ZBpbkd.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-iWpmDYsV.js">
   <link rel="modulepreload" crossorigin href="./assets/naciones-TiARypgZ.js">
   <link rel="modulepreload" crossorigin href="./assets/parametros-url-T_66nsgU.js">
-  <link rel="modulepreload" crossorigin href="./assets/graficos-DokTTne6.js">
-  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-Ch8LUk2N.js">
+  <link rel="modulepreload" crossorigin href="./assets/graficos-BGoWEV4H.js">
+  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-BR5Wj3wf.js">
   <link rel="modulepreload" crossorigin href="./assets/escenario-CcdKJ80e.js">
   <link rel="modulepreload" crossorigin href="./assets/piezas-heroe--2pk1jIS.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DSh8WsTx.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Dh12NP6u.css">
 </head>
 <body>
   <!-- carga-inicial -->
@@ -156,7 +156,7 @@
     var en = (/[?&]idioma=(es|en)\b/.exec(busca) || [])[1] || lee("localStorage", "edades-f1-idioma")
       || (navigator.webdriver || /^es\b/i.test((navigator.languages || [])[0] || navigator.language || "") ? "es" : "en");
     en = en === "en";
-    if (en) q(".ci-logo").textContent = "AGES";
+    if (en) { q(".ci-logo").textContent = document.title = "AGES"; raiz.setAttribute("aria-label", "AGES"); }
     q(".ci-que").textContent = en ? "Downloading the game" : "Descargando el juego";
     q(".ci-salud").innerHTML = en
       ? "<b>Health notice</b>A small number of people may have seizures when they see flashing lights or patterns, even if it has never happened to them before. If you feel dizzy, notice changes in your sight or any twitching, stop playing and see a doctor."
