@@ -1,0 +1,1 @@
+export{t as aplicaGraficosARenderer,n as creaRenderer3d,r as liberaRenderer3dPreparado,i as preparaRenderer3d,a as tomaRenderer3dPreparado}from"./renderer-CoFDVUgG.js";
