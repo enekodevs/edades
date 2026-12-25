@@ -1,4 +1,4 @@
-import{Dt as e,Qn as t,in as n}from"./three.core-OiWjKYOJ.js";var r={value:1},i=Object.freeze([0,1e6,0]),a=`#include <begin_vertex>
+import{Dt as e,Qn as t,in as n,sn as r}from"./three.core-OiWjKYOJ.js";var i={value:1},a=.45,o=(e,t)=>e+a*Math.max(0,Math.min(1,t)),s=e=>e[0]%1>1e-4,c=Object.freeze([0,1e6,0]),l=`#include <begin_vertex>
 	vEstadoEd = vec4( 0.0 );
 	vCorteEd = -1e3;
 	#if defined( USE_INSTANCING ) && defined( USE_INSTANCING_COLOR )
@@ -16,7 +16,7 @@ import{Dt as e,Qn as t,in as n}from"./three.core-OiWjKYOJ.js";var r={value:1},i=
 		transformed -= filaEd * ( bajaEd / max( dot( filaEd, filaEd ), 1e-6 ) );
 		vEstadoEd = vec4( sitioEd.x, sitioEd.y - instanceColor.z, sitioEd.z, instanceColor.x );
 	}
-	#endif`,o=`#include <color_vertex>
+	#endif`,u=`#include <color_vertex>
 	#ifdef USE_INSTANCING_COLOR
 		vColor = vec4( 1.0 );
 		#ifdef USE_COLOR_ALPHA
@@ -24,7 +24,7 @@ import{Dt as e,Qn as t,in as n}from"./three.core-OiWjKYOJ.js";var r={value:1},i=
 		#elif defined( USE_COLOR )
 			vColor.rgb *= color;
 		#endif
-	#endif`,s=`#include <common>
+	#endif`,d=`#include <common>
 	varying vec4 vEstadoEd;
 	varying float vCorteEd;
 	uniform float detalleDano;
@@ -40,7 +40,7 @@ import{Dt as e,Qn as t,in as n}from"./three.core-OiWjKYOJ.js";var r={value:1},i=
 			mix( mix( azarEd( i ), azarEd( i + vec3( 1, 0, 0 ) ), f.x ), mix( azarEd( i + vec3( 0, 1, 0 ) ), azarEd( i + vec3( 1, 1, 0 ) ), f.x ), f.y ),
 			mix( mix( azarEd( i + vec3( 0, 0, 1 ) ), azarEd( i + vec3( 1, 0, 1 ) ), f.x ), mix( azarEd( i + vec3( 0, 1, 1 ) ), azarEd( i + vec3( 1, 1, 1 ) ), f.x ), f.y ),
 			f.z );
-	}`,c=`#include <color_fragment>
+	}`,f=`#include <color_fragment>
 	// La tapa del corte: lo que hay dentro de unos muros a medio subir, en sombra.
 	if ( vCorteEd > -0.12 ) diffuseColor.rgb = vec3( 0.050, 0.040, 0.031 ) * ( 0.6 + 0.8 * ruidoEd( vEstadoEd.xyz * vec3( 0.3, 0.0, 0.3 ) ) );
 	float sinLuzEd = step( 3.5, vEstadoEd.w );
@@ -64,6 +64,7 @@ import{Dt as e,Qn as t,in as n}from"./three.core-OiWjKYOJ.js";var r={value:1},i=
 		}
 	}
 	// EDA-654 · sin corriente: oscuro y azulado, y las ventanas y focos (lo claro) se apagan más que el resto.
-	if ( sinLuzEd > 0.5 ) diffuseColor.rgb *= vec3( 0.26, 0.29, 0.36 ) * mix( 1.0, 0.55, smoothstep( 0.35, 0.75, max( diffuseColor.r, max( diffuseColor.g, diffuseColor.b ) ) ) );`,l=new WeakSet,u=e=>l.has(e),d=e=>(l.add(e),e);function f(e){if(!e?.isMeshStandardMaterial||u(e))return e;d(e);let n=e.onBeforeCompile,i=e.customProgramCacheKey.bind(e),l=n===t.prototype.onBeforeCompile?``:i();return e.onBeforeCompile=(t,i)=>{n.call(e,t,i),t.uniforms.detalleDano=r,t.vertexShader=t.vertexShader.replace(`#include <common>`,`#include <common>
+	if ( sinLuzEd > 0.5 ) diffuseColor.rgb *= vec3( 0.26, 0.29, 0.36 ) * mix( 1.0, 0.55, smoothstep( 0.35, 0.75, max( diffuseColor.r, max( diffuseColor.g, diffuseColor.b ) ) ) );`,p=new WeakSet,m=e=>p.has(e),h=e=>(p.add(e),e),g=new WeakSet;function _(e){if(!e?.isMeshStandardMaterial||m(e))return e;h(e),g.add(e);let n=e.onBeforeCompile,r=e.customProgramCacheKey.bind(e),a=n===t.prototype.onBeforeCompile?``:r();return e.onBeforeCompile=(t,r)=>{n.call(e,t,r),t.uniforms.detalleDano=i,t.vertexShader=t.vertexShader.replace(`#include <common>`,`#include <common>
 varying vec4 vEstadoEd;
-varying float vCorteEd;`).replace(`#include <color_vertex>`,o).replace(`#include <begin_vertex>`,a),t.fragmentShader=t.fragmentShader.replace(`#include <common>`,s).replace(`#include <color_fragment>`,c)},e.customProgramCacheKey=()=>`${l}|estado-edificio-v2`,e}function p(t){let r=t.instanceMatrix.count,a=new Float32Array(r*3);for(let e=0;e<r;e++)a.set(i,e*3);return t.instanceColor=new n(a,3).setUsage(e),t}export{u as a,d as i,i as n,p as o,f as r,r as t};
+varying float vCorteEd;`).replace(`#include <color_vertex>`,u).replace(`#include <begin_vertex>`,l),t.fragmentShader=t.fragmentShader.replace(`#include <common>`,d).replace(`#include <color_fragment>`,f)},e.customProgramCacheKey=()=>`${a}|estado-edificio-v2`,e}var v=`diffuseColor.a = 1.0 - ${.5.toFixed(2)} * clamp( ( vEstadoEd.w - floor( vEstadoEd.w + 0.25 ) ) / ${a.toFixed(2)}, 0.0, 1.0 );
+	#include <opaque_fragment>`,y=new WeakMap;function b([e,t],n){for(let r of[e,t]){let{onBeforeCompile:i,customProgramCacheKey:a}=r;r.copy(n),Object.assign(r,{onBeforeCompile:i,customProgramCacheKey:a,name:`${n.name}-abierto`,transparent:!0,forceSinglePass:!0,depthWrite:r===e,colorWrite:r===t}),r.needsUpdate=!0}t.userData.versionOrigen=n.version}function x(e){if(!g.has(e))return null;let t=y.get(e);if(!t){t=[e.clone(),e.clone()];for(let n of t)n.onBeforeCompile=(t,n)=>{e.onBeforeCompile(t,n),t.fragmentShader=t.fragmentShader.replace(`#include <opaque_fragment>`,v)},n.customProgramCacheKey=()=>`${e.customProgramCacheKey()}|abierto-v1`,h(n);b(t,e),y.set(e,t),e.addEventListener(`dispose`,()=>{y.delete(e);for(let e of t)e.dispose()})}else if(t[1].userData.versionOrigen!==e.version)b(t,e);else for(let n of t)n.color.copy(e.color),n.emissive.copy(e.emissive),n.emissiveIntensity=e.emissiveIntensity;return t}var S=24;function C(t,n,i){let a=x(n);if(!a)return null;let o=T(new r(t,a[1],i)),s=new r(t,a[0],0);s.instanceMatrix=o.instanceMatrix,s.instanceColor=o.instanceColor,Object.defineProperty(s,"count",{get:()=>o.count}),s.raycast=()=>{},s.name=`abierto-fondo`;for(let t of[o,s])t.frustumCulled=!1,t.matrixAutoUpdate=!1,t.instanceMatrix.setUsage(e);return s.renderOrder=S,o.renderOrder=25,o.add(s),o}function w(e){let t=C(e.geometry,e.material,1);return t?(t.clear(),t.castShadow=!1,t.receiveShadow=e.receiveShadow,t.userData.clave=e.userData?.clave,t):null}function T(t){let r=t.instanceMatrix.count,i=new Float32Array(r*3);for(let e=0;e<r;e++)i.set(c,e*3);return t.instanceColor=new n(i,3).setUsage(e),t}export{h as a,C as c,T as d,_ as i,x as l,c as n,s as o,o as r,m as s,i as t,w as u};
