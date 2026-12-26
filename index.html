@@ -2,7 +2,7 @@
 <html lang="es" data-piel="d" data-maqueta="d">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-KJ1ENlugGtfCrDrHLpF9CSpaM7EGuS6wMvG+U9RkP3A=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-a/zNEOwX+m5PD8NYuI0c0FSpjiuqiHU+eoiOjZwHdc4='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-KJ1ENlugGtfCrDrHLpF9CSpaM7EGuS6wMvG+U9RkP3A=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-/CBF63NMBuHlIqhtqJCTSOQ4nN0EtGrKcW+KVlGkcaY='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
 <script>if(location.protocol==="https:"){var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";m.content="connect-src 'self' blob: data: wss://edades-salas.chatbot-eneko.workers.dev https://edades-salas.chatbot-eneko.workers.dev https://edades-cuentas.chatbot-eneko.workers.dev https://accounts.google.com/gsi/ https://enekodevs.github.io/edades/version.json";document.head.appendChild(m)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Estrategia por épocas. De la Prehistoria a la era Moderna, en la palma de la mano." />
@@ -63,19 +63,22 @@
 <!-- EDA-326 y EDA-655 · LA APERTURA: lo que se ve desde que se toca el icono hasta el menú. Va entera aquí,
      en línea, para estar en el PRIMER pintado: ni espera a la hoja de estilos ni a ningún JS.
      Es UN nodo con una lámina que no cambia, y encima se relevan los pasos (`data-fase`):
-       firma        quién lo hace (0,9 s)          salud        luces intermitentes, la 1.ª vez (2,5 s)
+       firma        quién lo hace (2 s)            salud        luces intermitentes, la 1.ª vez (2,5 s)
        lamina       qué se está cargando, y cuánto  entrada      los botones de `entrada-cuenta.js`, encima
        comprobando  el emblema latiendo (1,1 s) tras elegir cómo se entra
      · CAMBIAR LA LÁMINA: public/arte-menu/laminas/apertura-1920.webp y -1280.webp (16:9), con
        herramientas/genera-laminas-pantallas.py. Lo que se mueve en ella, en src/estilos/laminas.css (EDA-661).
      · El primer fotograma («firma») es el splash de iOS: public/splash/ son fotos de ESTO
        (`npm run iconos`). Por eso el marcado nace en esa fase.
+     · LA FIRMA (EDA-798): el taller, y encima el nombre ENTRE dos capas: `letras.webp` sube por detrás de la torre,
+       la chimenea y el rascacielos, que van recortados en `delante.webp`. Las tres casan al píxel: si se mueve
+       una se hacen todas otra vez (`herramientas/firma-taller/`). Hasta que están, el taller borroso.
      · Medidas en vmin y vmax, no en vw/vh: cuadran igual en apaisado y girada, y apaisado.js no las toca
        (solo reescribe vw/vh). La letra lleva un mínimo en px, para que se lea en un móvil pequeño.
      · Con el móvil en vertical se gira ella sola, igual que apaisado.js gira el <body> (mismo
        transform). Cuando apaisado.js arranca, reescribe esta @media a «landscape» —deja de encajar— y
        gira el <body>: el giro pasa de la pantalla al cuerpo en el mismo instante. -->
-<style id="carga-inicial-css">#carga-inicial{z-index:100;color:#f0e6d4;-webkit-user-select:none;user-select:none;touch-action:manipulation;background:#0d0a08;font:500 max(13px,3.7vmin)/1.35 "Source Sans 3",system-ui,-apple-system,Segoe UI,sans-serif;transition:opacity .4s;position:fixed;inset:0;overflow:hidden}@media (orientation:portrait){#carga-inicial{transform-origin:0 0;width:100vh;height:100vw;inset:0 auto auto 0;transform:rotate(90deg)translateY(-100%)}}#carga-inicial p{margin:0}#carga-inicial .ci-foto{object-fit:cover;width:100%;height:100%;position:absolute;inset:0}#carga-inicial .ci-velo{background:linear-gradient(0deg,#080605e0 0,#08060580 13%,#08060500 32%),radial-gradient(38% 21% at 0 0,#080605d1 0,#080605c7 60%,#08060500),radial-gradient(24% 17% at 100% 0,#080605c7 0,#080605b8 60%,#08060500);position:absolute;inset:0}#carga-inicial .ci-logo{left:calc(5vmin + env(safe-area-inset-left));top:calc(4.6vmin + env(safe-area-inset-top));letter-spacing:.3em;color:#f2d9a6;text-shadow:0 1px 8px #000000bf;font:600 max(17px,5.6vmin)/1 Cinzel,Georgia,Times New Roman,serif;position:absolute}#carga-inicial .ci-version{right:calc(5vmin + env(safe-area-inset-right));top:calc(4.8vmin + env(safe-area-inset-top));color:#f0e6d4b8;text-shadow:0 1px 4px #000;font-size:max(11px,2.9vmin);position:absolute}#carga-inicial .ci-pie{padding:0 calc(5vmin + env(safe-area-inset-right)) calc(4.6vmin + env(safe-area-inset-bottom)) calc(5vmin + env(safe-area-inset-left));transition:opacity .25s;position:absolute;bottom:0;left:0;right:0}#carga-inicial .ci-fila{text-shadow:0 1px 4px #000;justify-content:space-between;align-items:baseline;gap:4vmin;min-height:1.35em;margin-bottom:1.9vmin;display:flex}#carga-inicial .ci-pct{font-variant-numeric:tabular-nums;flex:none;font-weight:600}#carga-inicial .ci-riel{background:#f0e6d43d;height:2px;overflow:hidden}#carga-inicial .ci-riel>i{transform-origin:0;background:#eac27c;height:100%;transition:transform .14s linear;display:block;transform:scaleX(.02)}#carga-inicial .ci-negro{background:#0d0a08;place-items:center;transition:opacity .35s;display:grid;position:absolute;inset:0}#carga-inicial .ci-emblema{opacity:.17;filter:saturate(.35);grid-area:1/1;width:78vmin;height:78vmin}#carga-inicial .ci-firma{letter-spacing:.12em;color:#e9dcc3;grid-area:1/1;font:500 max(22px,8vmin)/1 Cinzel,Georgia,Times New Roman,serif;transition:opacity .25s}#carga-inicial .ci-legal{left:0;right:0;bottom:calc(5vmin + env(safe-area-inset-bottom));text-align:center;color:#8f8472;font-size:max(11px,2.9vmin);position:absolute}#carga-inicial .ci-salud{left:50%;bottom:calc(8vmin + env(safe-area-inset-bottom));text-align:center;color:#cfc4b0;opacity:0;width:min(150vmin,84%);transition:opacity .25s;position:absolute;transform:translate(-50%)}#carga-inicial .ci-salud b{color:#efe3cb;margin-bottom:1.6vmin;font-weight:600;display:block}#carga-inicial .ci-late{left:50%;bottom:calc(7vmin + env(safe-area-inset-bottom));opacity:0;width:19vmin;height:19vmin;margin-left:-9.5vmin;transition:opacity .25s;position:absolute}#carga-inicial[data-salud] :is(.ci-firma,.ci-legal){opacity:0}#carga-inicial[data-salud] .ci-salud{opacity:1}#carga-inicial:not([data-fase=firma],[data-fase=salud]) .ci-negro{opacity:0;pointer-events:none}#carga-inicial:is([data-fase=entrada],[data-fase=comprobando]) .ci-pie{opacity:0}#carga-inicial[data-fase=comprobando] .ci-late{opacity:1;animation:1.1s ease-in-out infinite ci-late}@keyframes ci-late{50%{opacity:.45;transform:scale(.93)}}#carga-inicial.ci-fuera{opacity:0;pointer-events:none}#carga-inicial.ci-ya,#carga-inicial.ci-ya *,html[data-carga] #menu .menu-arte>img{transition:none}@media (prefers-reduced-motion:reduce){#carga-inicial,#carga-inicial *{transition:none!important;animation:none!important}}</style>
+<style id="carga-inicial-css">#carga-inicial{z-index:100;color:#f0e6d4;-webkit-user-select:none;user-select:none;touch-action:manipulation;background:#0d0a08;font:500 max(13px,3.7vmin)/1.35 "Source Sans 3",system-ui,-apple-system,Segoe UI,sans-serif;transition:opacity .4s;position:fixed;inset:0;overflow:hidden}@media (orientation:portrait){#carga-inicial{transform-origin:0 0;width:100vh;height:100vw;inset:0 auto auto 0;transform:rotate(90deg)translateY(-100%)}}#carga-inicial p{margin:0}#carga-inicial .ci-foto{object-fit:cover;width:100%;height:100%;position:absolute;inset:0}#carga-inicial .ci-velo{background:linear-gradient(0deg,#080605e0 0,#08060580 13%,#08060500 32%),radial-gradient(38% 21% at 0 0,#080605d1 0,#080605c7 60%,#08060500),radial-gradient(24% 17% at 100% 0,#080605c7 0,#080605b8 60%,#08060500);position:absolute;inset:0}#carga-inicial .ci-logo{left:calc(5vmin + env(safe-area-inset-left));top:calc(4.6vmin + env(safe-area-inset-top));letter-spacing:.3em;color:#f2d9a6;text-shadow:0 1px 8px #000000bf;font:600 max(17px,5.6vmin)/1 Cinzel,Georgia,Times New Roman,serif;position:absolute}#carga-inicial .ci-version{right:calc(5vmin + env(safe-area-inset-right));top:calc(4.8vmin + env(safe-area-inset-top));color:#f0e6d4b8;text-shadow:0 1px 4px #000;font-size:max(11px,2.9vmin);position:absolute}#carga-inicial .ci-pie{padding:0 calc(5vmin + env(safe-area-inset-right)) calc(4.6vmin + env(safe-area-inset-bottom)) calc(5vmin + env(safe-area-inset-left));transition:opacity .25s;position:absolute;bottom:0;left:0;right:0}#carga-inicial .ci-fila{text-shadow:0 1px 4px #000;justify-content:space-between;align-items:baseline;gap:4vmin;min-height:1.35em;margin-bottom:1.9vmin;display:flex}#carga-inicial .ci-pct{font-variant-numeric:tabular-nums;flex:none;font-weight:600}#carga-inicial .ci-riel{background:#f0e6d43d;height:2px;overflow:hidden}#carga-inicial .ci-riel>i{transform-origin:0;background:#eac27c;height:100%;transition:transform .14s linear;display:block;transform:scaleX(.02)}#carga-inicial .ci-negro{background:#0d0a08;transition:opacity .35s;position:absolute;inset:0;overflow:hidden;container-type:size}#carga-inicial .ci-escena{--w:177.778vmin;--h:100vmin;left:calc((100% - var(--w)) / 2);width:var(--w);height:var(--h);transform-origin:50% 60%;background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBQCdASogABIAPu1qqU8ppiOiMBgIATAdiWUAxnw0b+qht2iFQvtCq5aJzfsl7lWYAP71bRLfU9r0QS/nlC92zkaS0qcpVIWOLVQKn5VQa8vKgmEtviU0NsIbs+PP4zv562XfCfTNOjbD+cpV5Ip2EwF3LfN5fHnVFhoPN+PCNLeCBCAAAAAA) 0 0/100% 100%;transition:opacity .3s;position:absolute;top:0}@supports (width:1cqw){#carga-inicial .ci-escena{--w:max(100cqw,177.778cqh);--h:max(100cqh,56.25cqw);left:calc((100cqw - var(--w)) / 2);top:calc((100cqh - var(--h)) * .45)}}#carga-inicial .ci-escena>img{width:100%;height:100%;display:block;position:absolute;top:0;left:0}#carga-inicial .ci-escena>.ci-letras{opacity:0;width:71.51%;height:17.5%;top:41.481%;left:14.479%}#carga-inicial .ci-escena>.ci-delante{width:45.208%;height:26.111%;top:48.148%;left:38.385%}#carga-inicial .ci-lista{animation:5s ease-out both ci-acerca}#carga-inicial .ci-lista>.ci-letras{animation:1.1s cubic-bezier(.2,.7,.2,1) .15s both ci-sube}@keyframes ci-acerca{to{transform:scale(1.035)}}@keyframes ci-sube{0%{opacity:0;transform:translateY(13%)}45%{opacity:1}to{opacity:1;transform:none}}#carga-inicial .ci-negro:after{content:"";background:linear-gradient(#08060500,#080605d1);position:absolute;inset:72% 0 0}#carga-inicial .ci-legal{left:0;right:0;bottom:calc(5vmin + env(safe-area-inset-bottom));z-index:1;text-align:center;color:#cdbf9f;text-shadow:0 1px 3px #000;font-size:max(11px,2.9vmin);transition:opacity .25s;position:absolute}#carga-inicial .ci-salud{left:50%;bottom:calc(8vmin + env(safe-area-inset-bottom));z-index:1;text-align:center;color:#cfc4b0;opacity:0;width:min(150vmin,84%);transition:opacity .25s;position:absolute;transform:translate(-50%)}#carga-inicial .ci-salud b{color:#efe3cb;margin-bottom:1.6vmin;font-weight:600;display:block}#carga-inicial .ci-late{left:50%;bottom:calc(7vmin + env(safe-area-inset-bottom));opacity:0;width:19vmin;height:19vmin;margin-left:-9.5vmin;transition:opacity .25s;position:absolute}#carga-inicial[data-salud] .ci-legal{opacity:0}#carga-inicial[data-salud] .ci-escena{opacity:.16}#carga-inicial[data-salud] .ci-salud{opacity:1}#carga-inicial:not([data-fase=firma],[data-fase=salud]) .ci-negro{opacity:0;pointer-events:none}#carga-inicial:is([data-fase=entrada],[data-fase=comprobando]) .ci-pie{opacity:0}#carga-inicial[data-fase=comprobando] .ci-late{opacity:1;animation:1.1s ease-in-out infinite ci-late}@keyframes ci-late{50%{opacity:.45;transform:scale(.93)}}#carga-inicial.ci-fuera{opacity:0;pointer-events:none}#carga-inicial.ci-ya,#carga-inicial.ci-ya *,html[data-carga] #menu .menu-arte>img{transition:none}@media (prefers-reduced-motion:reduce){#carga-inicial,#carga-inicial *{transition:none!important;animation:none!important}#carga-inicial .ci-lista>.ci-letras{opacity:1}}</style>
 
   <script>
   // EDA-380 · Piel del menú: la D (kit de UI con la distribución de CoD) es la de siempre desde el
@@ -84,7 +87,7 @@
     if (m) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
     if (p !== "d") { delete h.dataset.maqueta; if (p === "a") delete h.dataset.piel; else h.dataset.piel = p; } } catch (e) {} })();
   </script>
-  <script type="module" crossorigin src="./assets/index-CJgTSsSm.js"></script>
+  <script type="module" crossorigin src="./assets/index-WLglcFNj.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
   <link rel="modulepreload" crossorigin href="./assets/equilibrio-BWj2fao1.js">
   <link rel="modulepreload" crossorigin href="./assets/escenas-Bv1ZOwKQ.js">
@@ -99,13 +102,13 @@
   <link rel="modulepreload" crossorigin href="./assets/config-CFAHi-Rf.js">
   <link rel="modulepreload" crossorigin href="./assets/parametros-url-T_66nsgU.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
-  <link rel="modulepreload" crossorigin href="./assets/sesion-IG4l4bwY.js">
+  <link rel="modulepreload" crossorigin href="./assets/sesion-BqfYYmG6.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-CT2ew0kQ.js">
   <link rel="modulepreload" crossorigin href="./assets/menu-marcas-C4eN3iqq.js">
   <link rel="modulepreload" crossorigin href="./assets/graficos-3xoHIRnc.js">
   <link rel="modulepreload" crossorigin href="./assets/naciones-Dr841Gud.js">
   <link rel="modulepreload" crossorigin href="./assets/suelo-campana-DXdX8_n3.js">
-  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-n31z38zs.js">
+  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-Dp6ltMkS.js">
   <link rel="modulepreload" crossorigin href="./assets/escenario-B0TdhIlS.js">
   <link rel="modulepreload" crossorigin href="./assets/piezas-heroe--2pk1jIS.js">
   <link rel="modulepreload" crossorigin href="./assets/plano-cine-58d42Ye6.js">
@@ -120,7 +123,7 @@
     <p class="ci-version"></p>
     <div class="ci-pie"><div class="ci-fila"><p class="ci-que"></p><p class="ci-pct"></p></div><div class="ci-riel"><i></i></div></div>
     <img class="ci-late" src="./arte-menu/apertura/emblema.webp" alt="">
-    <div class="ci-negro"><img class="ci-emblema" src="./arte-menu/apertura/emblema.webp" alt=""><p class="ci-firma">EnekoDevs</p><p class="ci-legal">© 2026 EnekoDevs</p><div class="ci-salud"></div></div>
+    <div class="ci-negro"><div class="ci-escena"><img src="./arte-menu/apertura/taller.webp" alt="" fetchpriority="high"><img class="ci-letras" src="./arte-menu/apertura/letras.webp" alt="EnekoDevs"><img class="ci-delante" src="./arte-menu/apertura/delante.webp" alt=""></div><p class="ci-legal">© 2026 EnekoDevs</p><div class="ci-salud"></div></div>
   </div>
   <!-- /carga-inicial -->
   <script>
@@ -150,7 +153,8 @@
     var pon = function (almacen, k, v) { try { window[almacen].setItem(k, v); } catch (e) {} };
     // LAMINA · EDA-741: 7,6 s, lo que dura en el vídeo de referencia de Eneko (25-dic: «debe durar un poco más
     // para que se vea»). Un toque la salta. TEXTO: lo que se queda cada aviso, para que dé tiempo a leerlo.
-    var FIRMA = 900, SALUD = 2500, LAMINA = 7600, COMPROBANDO = 1100, TEXTO = 1700;
+    // FIRMA cuenta desde que se ven sus tres capas; si no llegan en ESPERA_FIRMA, se pasa (EDA-798).
+    var FIRMA = 2000, ESPERA_FIRMA = 3500, SALUD = 2500, LAMINA = 7600, COMPROBANDO = 1100, TEXTO = 1700;
 
     var busca = location.search;
     var pedida = /[?&]apertura=/.test(busca);
@@ -207,7 +211,12 @@
     // ── Los pasos ────────────────────────────────────────────────────────────────
     var fase = "firma", desde = performance.now(), saltada = false, fuera = false, abierta = null, salida = null;
     var cola = [], textoEn = 0;
-    var ponFase = function (f) { if (f === fase) return; fase = f; raiz.dataset.fase = f; if (f === "salud") raiz.dataset.salud = ""; desde = performance.now(); };
+    var ponFase = function (f) { if (f === fase) return; fase = f; raiz.dataset.fase = f; if (f === "salud") raiz.dataset.salud = ""; else if (f === "lamina") setTimeout(quitaFirma, 400); desde = performance.now();
+      // El paso cuenta desde que se VE: si el juego arranca justo ahora, el fotograma llega tarde y se comía 0,3 s.
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (fase === f) desde = performance.now(); }); }); };
+    /** El taller, sin tenerlo descodificado detrás de la lámina: son 9 MB. */
+    var quitaFirma = function () { var e = q(".ci-escena"); if (e) { e.querySelectorAll("img").forEach(function (i) { i.removeAttribute("src"); }); e.remove(); } };
+    var firmaVista = false;
     var lleva = function () { return performance.now() - desde; };
     /** ¿Ha acabado esta carga? Con la página escondida no corren los fotogramas: manda lo hecho. */
     var llena = function () { return real() >= 1 && (auto || visto >= 1 || document.hidden); };
@@ -256,7 +265,7 @@
     api.sal = sal;
     var mira = function () {
       if (fuera) return;
-      if (fase === "firma" && lleva() >= FIRMA) ponFase(conSalud ? "salud" : "lamina");
+      if (fase === "firma" && lleva() >= (firmaVista ? FIRMA : ESPERA_FIRMA)) ponFase(conSalud ? "salud" : "lamina");
       if (fase === "salud") { pon("localStorage", "edades-aviso-salud", "1"); if (lleva() >= SALUD) ponFase("lamina"); }
       if (fase === "firma" || fase === "salud") return;
       if (cola.length && (saltada || fase !== "lamina")) { q(".ci-que").textContent = cola.pop(); cola = []; }
@@ -298,7 +307,11 @@
         if (visto >= 1) mira();
       }
     };
-    if (corta) { raiz.classList.add("ci-ya"); fase = "lamina"; raiz.dataset.fase = fase; }
+    if (corta) { raiz.classList.add("ci-ya"); fase = "lamina"; raiz.dataset.fase = fase; quitaFirma(); }
+    else Promise.all([].map.call(q(".ci-escena").children, function (i) { return i.decode(); })).then(function () {
+      if (fase !== "firma") return;
+      firmaVista = true; desde = performance.now(); q(".ci-escena").classList.add("ci-lista");
+    }, function () { /* sin el taller: pasa sola */ });
     pinta();
     requestAnimationFrame(fotograma);
     var vigia = new MutationObserver(mira);
