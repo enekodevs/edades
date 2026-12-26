@@ -1,0 +1,1 @@
+var e=[{id:`heroe`,porDefecto:!0},{id:`ruinas`,porDefecto:!0},{id:`bandidos`,porDefecto:!0}],t=(t={})=>({...t,...Object.fromEntries(e.map(e=>[e.id,e.porDefecto]))});export{t as n,e as t};
