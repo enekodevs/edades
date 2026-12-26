@@ -1,1 +1,0 @@
-export{t as CARAS,n as caraDe,r as cargaCaras}from"./caras-6dM8yUYL.js";
