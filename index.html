@@ -2,8 +2,8 @@
 <html lang="es" data-piel="d" data-maqueta="d">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-KJ1ENlugGtfCrDrHLpF9CSpaM7EGuS6wMvG+U9RkP3A=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-5f6zS94ga4VbwapdmHgx7k2vVYWe8qAEyiPm7OCPIcA='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
-<script>if(location.protocol==="https:"){var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";m.content="connect-src 'self' blob: data: wss://edades-salas.chatbot-eneko.workers.dev https://edades-salas.chatbot-eneko.workers.dev https://edades-cuentas.chatbot-eneko.workers.dev https://accounts.google.com/gsi/ https://enekodevs.github.io/edades/version.json";document.head.appendChild(m)}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-OoRO9tDYkmbtCpy316MY8RnGFnfD8zwK4CzbrzhmCZs=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-k1WXqX9rwbitQvWT/vIOZRsh1Uo1QLr5610KPmjY1w0=' 'sha256-eRc+aiBDQWwtad3zMyHoq5qevnSSSw/FibFBYhzm94Y='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
+<script>if(location.protocol==="https:"){var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";m.content="connect-src 'self' blob: data: wss://edades-salas.chatbot-eneko.workers.dev https://edades-salas.chatbot-eneko.workers.dev https://edades-cuentas.chatbot-eneko.workers.dev https://accounts.google.com/gsi/ https://edades.enekodevs.com/version.json https://enekodevs.github.io/edades/version.json https://edades.enekodevs.com/puente.json https://enekodevs.github.io/edades/puente.json";document.head.appendChild(m)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Estrategia por épocas. De la Prehistoria a la era Moderna, en la palma de la mano." />
 
@@ -86,38 +86,50 @@
   (function () { try { var m = /[?&]piel=([abcd])\b/.exec(location.search), s = localStorage, p = m ? m[1] : (s.getItem("edades-piel") || "d"), h = document.documentElement;
     if (m) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
     if (p !== "d") { delete h.dataset.maqueta; if (p === "a") delete h.dataset.piel; else h.dataset.piel = p; } } catch (e) {} })();
-  </script>
-  <script type="module" crossorigin src="./assets/index-Du2W9Xfb.js"></script>
+  </script>
+  <script type="module" crossorigin src="./assets/index-BI1Hlwpe.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-  <link rel="modulepreload" crossorigin href="./assets/equilibrio-ITEAoMMn.js">
-  <link rel="modulepreload" crossorigin href="./assets/escenas-D6U1zaT_.js">
-  <link rel="modulepreload" crossorigin href="./assets/victoria-B-a-3GB4.js">
-  <link rel="modulepreload" crossorigin href="./assets/mercado-DD_aTYTH.js">
+  <link rel="modulepreload" crossorigin href="./assets/equilibrio-CNofl7ci.js">
+  <link rel="modulepreload" crossorigin href="./assets/escenas-CXnvapSd.js">
+  <link rel="modulepreload" crossorigin href="./assets/victoria-DQBi5dTJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/mercado-D8UCuMPJ.js">
   <link rel="modulepreload" crossorigin href="./assets/partida-viva-CL6gzbmY.js">
-  <link rel="modulepreload" crossorigin href="./assets/campana-C13bCFjB.js">
-  <link rel="modulepreload" crossorigin href="./assets/foto-partida-ByUD13ms.js">
-  <link rel="modulepreload" crossorigin href="./assets/idioma-CoerxRez.js">
-  <link rel="modulepreload" crossorigin href="./assets/partida-CMPSWsMR.js">
-  <link rel="modulepreload" crossorigin href="./assets/perf-BpTNGE0r.js">
+  <link rel="modulepreload" crossorigin href="./assets/campana-DJFSXwG3.js">
+  <link rel="modulepreload" crossorigin href="./assets/foto-partida-ChBSKLUT.js">
+  <link rel="modulepreload" crossorigin href="./assets/idioma-oN1ECnT_.js">
+  <link rel="modulepreload" crossorigin href="./assets/partida-38crmVh9.js">
+  <link rel="modulepreload" crossorigin href="./assets/perf-jh2T0cH7.js">
   <link rel="modulepreload" crossorigin href="./assets/bucle-CvuAgwCB.js">
-  <link rel="modulepreload" crossorigin href="./assets/config-DpTeFle6.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-DQgLDkUC.js">
   <link rel="modulepreload" crossorigin href="./assets/parametros-url-T_66nsgU.js">
-  <link rel="modulepreload" crossorigin href="./assets/perfil-cuenta-BoAJq6O0.js">
+  <link rel="modulepreload" crossorigin href="./assets/perfil-cuenta-CNIFPVTa.js">
+  <link rel="modulepreload" crossorigin href="./assets/piezas-heroe-DcrNzEyZ.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
-  <link rel="modulepreload" crossorigin href="./assets/sesion-CDQOz1CZ.js">
-  <link rel="modulepreload" crossorigin href="./assets/audio-CqhLp35q.js">
-  <link rel="modulepreload" crossorigin href="./assets/graficos-MyDbWu5z.js">
-  <link rel="modulepreload" crossorigin href="./assets/naciones-DXmnaZmQ.js">
-  <link rel="modulepreload" crossorigin href="./assets/suelo-campana-BgUvkYnd.js">
-  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-KkZ7iW8m.js">
-  <link rel="modulepreload" crossorigin href="./assets/piezas-heroe--2pk1jIS.js">
-  <link rel="modulepreload" crossorigin href="./assets/iconos-piedra-C0AONbvD.js">
+  <link rel="modulepreload" crossorigin href="./assets/sesion-DXT2Ktsk.js">
+  <link rel="modulepreload" crossorigin href="./assets/audio-BLCMOdCp.js">
+  <link rel="modulepreload" crossorigin href="./assets/graficos-fcMFet6H.js">
+  <link rel="modulepreload" crossorigin href="./assets/naciones-B3ArApTC.js">
+  <link rel="modulepreload" crossorigin href="./assets/suelo-campana-C2W49QU4.js">
+  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-C6tZY3s4.js">
+  <link rel="modulepreload" crossorigin href="./assets/iconos-piedra-CHPZeHhs.js">
   <link rel="modulepreload" crossorigin href="./assets/plano-cine-58d42Ye6.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BEqY9zmE.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-QyP_90II.css">
 </head>
 <body>
   <!-- carga-inicial -->
   <div id="carga-inicial" data-fase="firma" role="status" aria-label="Edades">
+    <!-- EDA-840 · Lo primero de todo: si la página llega en trozos, el guion de abajo tarda y en una entrada directa asomaba la firma. -->
+    <script>
+    (function () {
+      var busca = location.search, hay = function (k) { try { return sessionStorage.getItem(k) !== null; } catch (e) { return false; } };
+      var auto = navigator.webdriver === true && !/[?&]apertura=/.test(busca);
+      var directa = /[?&](sala|campana|medir|diagnostico|familiaArte|establosControl|heroe3d|video)=?/.test(busca) || /^#cuenta=/.test(location.hash)
+        || ["edades-f1-reinicia", "edades-tutorial-repite", "edades-carga-al-menu", "edades-red-rehacer", "edades-red-revancha", "edades-d1-abre"].some(hay);
+      var corta = auto || directa || hay("edades-apertura"); // solo se guarda «1»
+      window.__ENTRADA__ = { auto: auto, directa: directa, corta: corta };
+      if (corta) { var raiz = document.getElementById("carga-inicial"); raiz.dataset.fase = "lamina"; raiz.classList.add("ci-ya"); }
+    })();
+    </script>
     <div class="lam" data-lam="apertura"><div class="lam-lienzo"><img class="ci-foto" src="./arte-menu/laminas/apertura-1920.webp" srcset="./arte-menu/laminas/apertura-1280.webp 1280w, ./arte-menu/laminas/apertura-1920.webp 1920w" sizes="(orientation:portrait) max(100vh,178vw), max(100vw,178vh)" data-lamina="apertura" alt="" decoding="async" fetchpriority="high"><div class="lam-vida lam-bruma"><i></i><i></i></div></div></div>
     <div class="ci-velo"></div>
     <p class="ci-logo">EDADES</p>
@@ -158,13 +170,9 @@
     var FIRMA = 2000, ESPERA_FIRMA = 3500, SALUD = 2500, LAMINA = 7600, COMPROBANDO = 1100, TEXTO = 1700;
 
     var busca = location.search;
-    var pedida = /[?&]apertura=/.test(busca);
-    var auto = navigator.webdriver === true && !pedida;
+    var auto = window.__ENTRADA__.auto, directa = window.__ENTRADA__.directa, corta = window.__ENTRADA__.corta; // decididas arriba, al abrir la pantalla
     var primera = false;
     try { primera = !Object.keys(localStorage).some(function (k) { return k.indexOf("edades") === 0; }); } catch (e) {}
-    var directa = /[?&](sala|campana|medir|diagnostico|familiaArte|establosControl|heroe3d|video)=?/.test(busca) || /^#cuenta=/.test(location.hash)
-      || ["edades-f1-reinicia", "edades-tutorial-repite", "edades-carga-al-menu", "edades-red-rehacer", "edades-d1-abre"].some(function (k) { return lee("sessionStorage", k) !== null; });
-    var corta = auto || directa || lee("sessionStorage", "edades-apertura") === "1";
     pon("sessionStorage", "edades-apertura", "1");
     var conSalud = !corta && lee("localStorage", "edades-aviso-salud") !== "1";
 
@@ -281,6 +289,9 @@
         return;
       }
       if (fase === "entrada") { ponFase("comprobando"); saltada = false; plazo = setTimeout(sal, 30000); }
+      // EDA-820 · con el cartel de la descarga puesto se está leyendo, no atascado: a los 30 s la lámina se iba y quedaba en negro.
+      if (document.getElementById("aviso-descarga")) { clearTimeout(plazo); plazo = 0; }
+      else if (!plazo) plazo = setTimeout(sal, 30000);
       if (fase === "comprobando") {
         if (!saltada && lleva() < COMPROBANDO) return;
         if (hayDetras() && real() >= 1) return sal();
