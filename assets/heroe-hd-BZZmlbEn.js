@@ -1,1 +1,0 @@
-export{t as CON_HD,n as SOLO_ENTERO,r as TOPE_PUNTOS,i as creaNitidez,a as puedeHd}from"./heroe-hd-DpuEqro0.js";
