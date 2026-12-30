@@ -2,7 +2,7 @@
 <html lang="es" data-piel="d" data-maqueta="d">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-OoRO9tDYkmbtCpy316MY8RnGFnfD8zwK4CzbrzhmCZs=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-E+vC5GDkDMyN+5SyuxSuwkmo2vPEIF1g9bTumYJOp8U=' 'sha256-83HlztBmiEHQ5AEMdNtzsXlXEtBHDOgAyUAl+XlmLiA='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-OoRO9tDYkmbtCpy316MY8RnGFnfD8zwK4CzbrzhmCZs=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-E+vC5GDkDMyN+5SyuxSuwkmo2vPEIF1g9bTumYJOp8U=' 'sha256-SAAUNL8q9PMc7MdO8luRXs4G4///W+N3c/mkBAW+svs='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
 <script>if(location.protocol==="https:"){var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";m.content="connect-src 'self' blob: data: wss://edades-salas.chatbot-eneko.workers.dev https://edades-salas.chatbot-eneko.workers.dev https://edades-cuentas.chatbot-eneko.workers.dev https://accounts.google.com/gsi/ https://edades.enekodevs.com/version.json https://enekodevs.github.io/edades/version.json https://edades.enekodevs.com/puente.json https://enekodevs.github.io/edades/puente.json";document.head.appendChild(m)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Estrategia por épocas. De la Prehistoria a la era Moderna, en la palma de la mano." />
@@ -57,6 +57,10 @@
 <!-- EDA-655: la lámina de la apertura empieza a bajar a la vez que el código, y se pide UNA vez. Y el
      fondo oscuro va en línea: hasta que llega la hoja de estilos, el primer fotograma salía en BLANCO. -->
 <style>html,body{background:#0d0a08}</style>
+<!-- EDA-893 · Las tres capas de la firma, lo primero: es lo primero que se ve, y sus 2 s no cuentan hasta que están. -->
+<link rel="preload" as="image" href="./arte-menu/apertura/taller.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="./arte-menu/apertura/letras.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="./arte-menu/apertura/delante.webp" fetchpriority="high" />
 <link rel="preload" as="image" href="./arte-menu/laminas/apertura-1920.webp" imagesrcset="./arte-menu/laminas/apertura-1280.webp 1280w, ./arte-menu/laminas/apertura-1920.webp 1920w" imagesizes="(orientation:portrait) max(100vh,178vw), max(100vw,178vh)" fetchpriority="high" />
 <link rel="preload" as="font" type="font/woff2" href="./assets/cinzel-DMUuCU8H.woff2" crossorigin />
 
@@ -87,35 +91,49 @@
     if (m) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
     if (p !== "d") { delete h.dataset.maqueta; if (p === "a") delete h.dataset.piel; else h.dataset.piel = p; } } catch (e) {} })();
   </script>
-  <script type="module" crossorigin src="./assets/index-tQ7Lpg69.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/equilibrio-D2n-NvBA.js">
-  <link rel="modulepreload" crossorigin href="./assets/escenas-CYXF2gpo.js">
-  <link rel="modulepreload" crossorigin href="./assets/insignias-DDv3Ln6E.js">
-  <link rel="modulepreload" crossorigin href="./assets/mercado-Di0qWxG5.js">
+  <script type="module" crossorigin src="./assets/index-1bssKaHa.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/equilibrio-aErtspji.js">
+  <link rel="modulepreload" crossorigin href="./assets/escenas-Cm4Eri6Y.js">
+  <link rel="modulepreload" crossorigin href="./assets/insignias-BtVdO4l8.js">
+  <link rel="modulepreload" crossorigin href="./assets/mercado-DwR8Zy2R.js">
   <link rel="modulepreload" crossorigin href="./assets/partida-viva-CL6gzbmY.js">
-  <link rel="modulepreload" crossorigin href="./assets/campana-DIM4dM8n.js">
-  <link rel="modulepreload" crossorigin href="./assets/foto-partida-BrcPQaX2.js">
-  <link rel="modulepreload" crossorigin href="./assets/idioma-C8Ip1zog.js">
-  <link rel="modulepreload" crossorigin href="./assets/version-C8td0rcO.js">
-  <link rel="modulepreload" crossorigin href="./assets/perfil-cuenta-D4cGYAuh.js">
-  <link rel="modulepreload" crossorigin href="./assets/config-EHehCfsu.js">
-  <link rel="modulepreload" crossorigin href="./assets/cuenta-nube-DVBXFP1W.js">
-  <link rel="modulepreload" crossorigin href="./assets/partida-DaLOrUOh.js">
+  <link rel="modulepreload" crossorigin href="./assets/campana-BtJgB82y.js">
+  <link rel="modulepreload" crossorigin href="./assets/foto-partida-C1QUUvzF.js">
+  <link rel="modulepreload" crossorigin href="./assets/idioma-C1REHKpC.js">
+  <link rel="modulepreload" crossorigin href="./assets/version-DeQ9E0Ba.js">
+  <link rel="modulepreload" crossorigin href="./assets/perfil-cuenta-DZOCyg-g.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-qc8Hem5C.js">
+  <link rel="modulepreload" crossorigin href="./assets/cuenta-nube-CpDkANub.js">
+  <link rel="modulepreload" crossorigin href="./assets/partida-Bb0lsZEg.js">
   <link rel="modulepreload" crossorigin href="./assets/perf-jh2T0cH7.js">
   <link rel="modulepreload" crossorigin href="./assets/bucle-CvuAgwCB.js">
   <link rel="modulepreload" crossorigin href="./assets/parametros-url-T_66nsgU.js">
-  <link rel="modulepreload" crossorigin href="./assets/piezas-heroe-CNWcpwcG.js">
+  <link rel="modulepreload" crossorigin href="./assets/piezas-heroe-Cv4NLE7N.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
-  <link rel="modulepreload" crossorigin href="./assets/sesion-CvEm70bX.js">
-  <link rel="modulepreload" crossorigin href="./assets/audio-9zvjQU_x.js">
-  <link rel="modulepreload" crossorigin href="./assets/graficos-DrusHTOG.js">
-  <link rel="modulepreload" crossorigin href="./assets/naciones-CV-6hwbJ.js">
-  <link rel="modulepreload" crossorigin href="./assets/suelo-campana-C0VOudAg.js">
-  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-Njy6WFSB.js">
-  <link rel="modulepreload" crossorigin href="./assets/trajes-BHX7ZdJX.js">
-  <link rel="modulepreload" crossorigin href="./assets/botones-uso-PyPYrTOl.js">
+  <link rel="modulepreload" crossorigin href="./assets/sesion-CZff1wiV.js">
+  <link rel="modulepreload" crossorigin href="./assets/audio-X32-aSdH.js">
+  <link rel="modulepreload" crossorigin href="./assets/graficos-8xUmOGwp.js">
+  <link rel="modulepreload" crossorigin href="./assets/naciones-CXjEmaLA.js">
+  <link rel="modulepreload" crossorigin href="./assets/suelo-campana-BXhpijcf.js">
+  <link rel="modulepreload" crossorigin href="./assets/tamanos-edificios-CE3Eqw4M.js">
+  <link rel="modulepreload" crossorigin href="./assets/trajes-BGNAM6vF.js">
+  <link rel="modulepreload" crossorigin href="./assets/botones-uso-cUtjbwTO.js">
   <link rel="modulepreload" crossorigin href="./assets/plano-cine-58d42Ye6.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BCtJxJmK.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BIUb00Hr.css">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/escena3d-8gcXelTF.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/modelos-CRd4KApY.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/GLTFLoader-0GX0hccg.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/three.core-CwFJOiUE.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ktx2-yLVKmzdv.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/menos-programas-BqW0ITE1.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/estado-edificio-CkvNGdj2.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/campana-aparte-C7Su_PAJ.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/precompila-UDY0OJtL.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/obra3d-7P1y1rEv.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/renderer-BIn3x3st.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/texturas-terreno-CvxzlcJM.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/modelos-campana-BkqWqZjE.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/huella-terreno-BYb6NRjD.js">
 </head>
 <body>
   <!-- carga-inicial -->
@@ -313,10 +331,10 @@
       var dt = Math.min(0.05, (t - antes) / 1000); // tras un parón, sigue desde donde estaba: sin salto
       antes = t;
       if (fase !== "lamina" && fase !== "comprobando") return;
-      var r = real();
+      var r = real(); // EDA-893 · tras un toque, la barra corre: con todo listo, hacía esperar casi 1 s más
       if (fase === "lamina" && !corta && !saltada) r = Math.min(r, lleva() / LAMINA);
       if (visto < r) {
-        visto = Math.min(r, visto + Math.min(corta ? 4 : 1.15, 0.12 + (r - visto) * 6) * dt);
+        visto = Math.min(r, visto + (saltada ? Math.min(4, 1.2 + (r - visto) * 6) : Math.min(corta ? 4 : 1.15, 0.12 + (r - visto) * 6)) * dt);
         pinta();
         if (visto >= 1) mira();
       }
