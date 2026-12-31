@@ -1,1 +1,0 @@
-function e(){let e={fecha:`31-12 01:47`,hash:`c5a4d1df`,numero:0x126d6f7a0c57};return e&&typeof e==`object`?e:{fecha:``,hash:`dev`}}function t(){let{fecha:t,hash:n}=e();return t?`v ${t} · ${n}`:`v ${n}`}export{t as n,e as t};

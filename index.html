@@ -2,7 +2,7 @@
 <html lang="es" data-piel="d" data-maqueta="d">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-OoRO9tDYkmbtCpy316MY8RnGFnfD8zwK4CzbrzhmCZs=' 'sha256-6fgBn699shMPOEtyy4zSyNNYO5Zy89uAXXu563g/Ajs=' 'sha256-E+vC5GDkDMyN+5SyuxSuwkmo2vPEIF1g9bTumYJOp8U=' 'sha256-SAAUNL8q9PMc7MdO8luRXs4G4///W+N3c/mkBAW+svs='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client 'sha256-OoRO9tDYkmbtCpy316MY8RnGFnfD8zwK4CzbrzhmCZs=' 'sha256-tJyzlJaI+iYpVfU0QxQuE5Psdg6f1fJAzkt7eNK9cTk=' 'sha256-E+vC5GDkDMyN+5SyuxSuwkmo2vPEIF1g9bTumYJOp8U=' 'sha256-SAAUNL8q9PMc7MdO8luRXs4G4///W+N3c/mkBAW+svs='; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src * data: blob:; object-src 'none'; base-uri 'none'; form-action 'self' https://edades-cuentas.chatbot-eneko.workers.dev/v1/vuelta-google" />
 <script>if(location.protocol==="https:"){var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";m.content="connect-src 'self' blob: data: wss://edades-salas.chatbot-eneko.workers.dev https://edades-salas.chatbot-eneko.workers.dev https://edades-cuentas.chatbot-eneko.workers.dev https://accounts.google.com/gsi/ https://edades.enekodevs.com/version.json https://enekodevs.github.io/edades/version.json https://edades.enekodevs.com/puente.json https://enekodevs.github.io/edades/puente.json";document.head.appendChild(m)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Estrategia por épocas. De la Prehistoria a la era Moderna, en la palma de la mano." />
@@ -87,55 +87,55 @@
   <script>
   // EDA-380 · Piel del menú: la D (kit de UI con la distribución de CoD) es la de siempre desde el
   // 16-dic (Eneko). ?piel=a, b o c enseña otra y la recuerda; ?piel=d vuelve a la D. Antes del CSS.
-  (function () { try { var m = /[?&]piel=([abcd])\b/.exec(location.search), s = localStorage, p = m ? m[1] : (s.getItem("edades-piel") || "d"), h = document.documentElement;
-    if (m) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
+  (function () { try { var m = /[?&]piel=([abcd])\b/.exec(location.search), s = localStorage, h = document.documentElement, p = h.dataset.tienda ? "d" : m ? m[1] : (s.getItem("edades-piel") || "d");
+    if (m && !h.dataset.tienda) { if (m[1] === "d") s.removeItem("edades-piel"); else s.setItem("edades-piel", m[1]); }
     if (p !== "d") { delete h.dataset.maqueta; if (p === "a") delete h.dataset.piel; else h.dataset.piel = p; } } catch (e) {} })();
-  </script>
-  <script type="module" crossorigin src="./assets/index-BfK7heza.js"></script>
+  </script>
+  <script type="module" crossorigin src="./assets/index-DYlguNLK.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-  <link rel="modulepreload" crossorigin href="./assets/equilibrio-fWviysmv.js">
-  <link rel="modulepreload" crossorigin href="./assets/escenas-rOecsrUc.js">
-  <link rel="modulepreload" crossorigin href="./assets/mercado-DxphceB7.js">
+  <link rel="modulepreload" crossorigin href="./assets/equilibrio-BesH2Ci5.js">
+  <link rel="modulepreload" crossorigin href="./assets/idioma-19NlQWqA.js">
+  <link rel="modulepreload" crossorigin href="./assets/escenas-CW-dzPoT.js">
+  <link rel="modulepreload" crossorigin href="./assets/banderas-DSu7Pw8B.js">
   <link rel="modulepreload" crossorigin href="./assets/partida-viva-CL6gzbmY.js">
-  <link rel="modulepreload" crossorigin href="./assets/campana-BK6OiiQA.js">
-  <link rel="modulepreload" crossorigin href="./assets/foto-partida-EVxCvlrZ.js">
-  <link rel="modulepreload" crossorigin href="./assets/idioma-CFltFVs5.js">
-  <link rel="modulepreload" crossorigin href="./assets/config-Cv_aZ_0s.js">
-  <link rel="modulepreload" crossorigin href="./assets/cuenta-nube-BPf9WWkf.js">
-  <link rel="modulepreload" crossorigin href="./assets/partida-DgRm_iPJ.js">
-  <link rel="modulepreload" crossorigin href="./assets/perf-jh2T0cH7.js">
+  <link rel="modulepreload" crossorigin href="./assets/config-DNwCcnQN.js">
+  <link rel="modulepreload" crossorigin href="./assets/cuenta-nube-BfS2GP2W.js">
+  <link rel="modulepreload" crossorigin href="./assets/campana-ClCZsat9.js">
+  <link rel="modulepreload" crossorigin href="./assets/foto-partida-DfnxfY2C.js">
   <link rel="modulepreload" crossorigin href="./assets/bucle-CvuAgwCB.js">
+  <link rel="modulepreload" crossorigin href="./assets/audio-DYCP1NCf.js">
+  <link rel="modulepreload" crossorigin href="./assets/partida-8NahbnwI.js">
+  <link rel="modulepreload" crossorigin href="./assets/perf-jh2T0cH7.js">
   <link rel="modulepreload" crossorigin href="./assets/parametros-url-T_66nsgU.js">
-  <link rel="modulepreload" crossorigin href="./assets/version-TWJ7pDtx.js">
-  <link rel="modulepreload" crossorigin href="./assets/poderes-C62tka1L.js">
+  <link rel="modulepreload" crossorigin href="./assets/version-B67J3suC.js">
+  <link rel="modulepreload" crossorigin href="./assets/poderes-DagkerhT.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
-  <link rel="modulepreload" crossorigin href="./assets/sesion-je4CwYSB.js">
-  <link rel="modulepreload" crossorigin href="./assets/audio-Cb-MO_7Y.js">
-  <link rel="modulepreload" crossorigin href="./assets/graficos-DU6-TZcH.js">
-  <link rel="modulepreload" crossorigin href="./assets/naciones-DLuq8IJD.js">
-  <link rel="modulepreload" crossorigin href="./assets/suelo-campana-71cfrRdJ.js">
-  <link rel="modulepreload" crossorigin href="./assets/sustitutos-CO8P1Zep.js">
-  <link rel="modulepreload" crossorigin href="./assets/trajes-wf9VtrwX.js">
+  <link rel="modulepreload" crossorigin href="./assets/sesion-CV-PBXVZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/graficos-Di1LAnAf.js">
+  <link rel="modulepreload" crossorigin href="./assets/naciones-BRXNfNO5.js">
+  <link rel="modulepreload" crossorigin href="./assets/suelo-campana-CCCw5gAa.js">
+  <link rel="modulepreload" crossorigin href="./assets/sustitutos-BMlG5bcb.js">
+  <link rel="modulepreload" crossorigin href="./assets/trajes-4YoOYs5u.js">
   <link rel="modulepreload" crossorigin href="./assets/copiar-hcPhR6jV.js">
-  <link rel="modulepreload" crossorigin href="./assets/cuenta-dialogos-W8nJ5IND.js">
-  <link rel="modulepreload" crossorigin href="./assets/poder-ver-DZSlpILk.js">
-  <link rel="modulepreload" crossorigin href="./assets/botones-uso-UQGDb59i.js">
+  <link rel="modulepreload" crossorigin href="./assets/cuenta-dialogos-CKW9Vd-k.js">
+  <link rel="modulepreload" crossorigin href="./assets/poder-ver-C14ubbtX.js">
+  <link rel="modulepreload" crossorigin href="./assets/botones-uso-B-xBZTRX.js">
   <link rel="modulepreload" crossorigin href="./assets/plano-cine-58d42Ye6.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Cd2nFEpe.css">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/escena3d-2CRR3tNw.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/modelos-CHH5kL9H.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/GLTFLoader-0GX0hccg.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/three.core-CwFJOiUE.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ktx2-yLVKmzdv.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/menos-programas-BqW0ITE1.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/estado-edificio-CkvNGdj2.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/campana-aparte-DSw9R9_7.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/precompila-BRRtkfTM.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/obra3d-BQGKfaOu.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/renderer-TYYrhikZ.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/texturas-terreno-DuElWbSc.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CBevXIPU.css">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/escena3d-DisWT2SX.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/modelos-RfAUNIcu.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/GLTFLoader-CK12rdbC.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/three.core-Cf3cithX.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/ktx2-DJTy3cMt.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/menos-programas-Dr8snXp9.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/estado-edificio-DaP-yiqW.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/campana-aparte-H2Db_AgL.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/precompila-WakAqwrl.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/obra3d-Dy0QeIxZ.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/renderer-C_fuU5-A.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/texturas-terreno-KQ2lA350.js">
 <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/modelos-campana-BkqWqZjE.js">
-<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/huella-terreno-BYb6NRjD.js">
+<link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/huella-terreno-736zsvtr.js">
 </head>
 <body>
   <!-- carga-inicial -->

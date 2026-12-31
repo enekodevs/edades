@@ -20,7 +20,8 @@ h2{font:600 1.2rem/1.3 Georgia,serif;color:#f2e2c0;margin-top:2rem}
 section a{color:#e8bd7a}
 table{border-collapse:collapse;width:100%}
 th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-align:top}
-[hidden]{display:none!important}
+[hidden],.en-app,.app .aqui{display:none!important}
+.app .en-app{display:inline!important}
 .hazlo{padding:1rem;border:1px solid #a7804a;background:#1c2126}
 .hazlo button{min-height:48px;margin:.25rem .5rem .25rem 0;padding:0 1.1rem;border:1px solid #a7804a;background:#4a2d15;color:#f2e2c0;font:600 1rem/1.2 system-ui,sans-serif;cursor:pointer}
 .hazlo button.peligro{background:#7a2417;border-color:#d08a72}
@@ -38,14 +39,15 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <h1>Borrar tu cuenta de Edades</h1>
 <p>Edades es un juego de EnekoDevs. Si entraste con Google, puedes borrar tu cuenta cuando quieras, y no hace falta tener la app.</p>
 
-<h2>Desde esta página</h2>
+<div class="aqui"><h2>Desde esta página</h2>
 <p>Entra con la misma cuenta de Google y confírmalo. No hace falta tener el juego.</p>
 <div class="hazlo"><button type="button" class="empieza">Entrar con Google para borrarla</button><div class="gis"></div><p class="dice" role="status"></p><div class="pregunta" hidden><button type="button" class="si peligro"></button><button type="button" class="no"></button></div></div>
 
-<h2>O desde el juego</h2>
+</div>
+<h2><span class="aqui">O desde</span><span class="en-app">Desde</span> el juego</h2>
 <ol>
-<li>Abre <a href="./">Edades en la web</a> o la app de Android.</li>
-<li>Entra con la misma cuenta de Google, si no has entrado ya.</li>
+<li>Abre <a href="./">Edades</a> en el móvil donde entraste con Google.</li>
+<li>Si no has entrado ya, entra desde «Perfil» con la misma cuenta de Google.</li>
 <li>Ve a «Ajustes → Cuenta → Borrar cuenta» y confírmalo.</li>
 </ol>
 
@@ -66,7 +68,7 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <ul>
 <li>El progreso guardado en tu aparato. Se borra en «Ajustes → Cuenta → Borrar mi progreso».</li>
 <li>Las copias de seguridad automáticas de Cloudflare, que duran 30 días como mucho y luego desaparecen solas.</li>
-<li>Si alguien marcó una partida en línea tuya, su registro, con el nombre que usaste, dura 30 días.</li>
+<li>Si alguien marcó una partida en línea tuya, su registro, con el nombre que usaste, dura 30 días. Si alguien denunció tu nombre, ese nombre se guarda 30 días desde la última denuncia.</li>
 </ul>
 <p>Para que Google olvide que entraste en Edades, quítalo en las conexiones de tu cuenta de Google. Más detalles en la <a href="privacidad.html?idioma=es">política de privacidad</a>.</p>
 </section>
@@ -75,14 +77,15 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <h1>Delete your AGES account</h1>
 <p>AGES is a game by EnekoDevs. If you signed in with Google, you can delete your account at any time, and you do not need the app.</p>
 
-<h2>From this page</h2>
+<div class="aqui"><h2>From this page</h2>
 <p>Sign in with the same Google account and confirm. You do not need the game.</p>
 <div class="hazlo"><button type="button" class="empieza">Sign in with Google to delete it</button><div class="gis"></div><p class="dice" role="status"></p><div class="pregunta" hidden><button type="button" class="si peligro"></button><button type="button" class="no"></button></div></div>
 
-<h2>Or from the game</h2>
+</div>
+<h2><span class="aqui">Or from</span><span class="en-app">From</span> the game</h2>
 <ol>
-<li>Open <a href="./">AGES on the web</a> or the Android app.</li>
-<li>Sign in with the same Google account, if you have not already.</li>
+<li>Open <a href="./">AGES</a> on the phone where you signed in with Google.</li>
+<li>If you have not signed in already, do it from “Profile” with the same Google account.</li>
 <li>Go to “Settings → Account → Delete account” and confirm.</li>
 </ol>
 
@@ -103,7 +106,7 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
 <ul>
 <li>The progress stored on your device. Delete it in “Settings → Account → Delete my progress”.</li>
 <li>Cloudflare's automatic backups, which last 30 days at most and then disappear by themselves.</li>
-<li>If someone flagged one of your online games, its record, with the name you used, lasts 30 days.</li>
+<li>If someone flagged one of your online games, its record, with the name you used, lasts 30 days. If someone reported your name, that name is kept for 30 days from the last report.</li>
 </ul>
 <p>To make Google forget that you signed in, remove “Edades” (the name of the game in Spanish) in the connections of your Google account. More details in the <a href="privacidad.html?idioma=en">privacy policy</a>.</p>
 </section>
@@ -118,6 +121,8 @@ th,td{border:1px solid #4a3f33;padding:.5rem .6rem;text-align:left;vertical-alig
   document.getElementById("en").hidden = !en;
   document.getElementById("ver-" + id).setAttribute("aria-current", "true");
   if (en) { document.title = "Delete your account · AGES"; document.querySelector("[data-volver]").textContent = "Back to the game"; }
+  // EDA-938 · Dentro de la app no se puede entrar con Google en una página (Google no lo deja en un WebView): ahí se borra desde el juego.
+  if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.documentElement.className = "app";
   // El «atrás» de Android (MainActivity.java) vuelve al juego en vez de cerrar la app.
   window.edadesAtras = function () { location.href = "./"; return "hecho"; };
 
