@@ -1,0 +1,1 @@
+var e=new URL(`edificio-aerodromo-viejo-e5-CthQTYTm.glb`,import.meta.url).href;export{e as default};
