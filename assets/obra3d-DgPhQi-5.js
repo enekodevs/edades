@@ -1,0 +1,1 @@
+export{t as Obra3D,n as urlsDeObra}from"./obra3d-Dg0bP9Ri.js";
